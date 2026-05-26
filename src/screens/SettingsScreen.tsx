@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -9,12 +9,9 @@ import {
   Alert,
   Animated,
 } from 'react-native';
+import { APP_CONFIG } from '../config/appConfig';
+import ParentalGateModal from '../components/ParentalGateModal';
 
-// Configuration constants
-const PRIVACY_POLICY_URL = 'https://your-domain.com/privacy-policy';
-const TERMS_OF_USE_URL = 'https://your-domain.com/terms-of-use';
-const EARLY_ACCESS_END_DATE = '1 January 2026';
-const APP_VERSION = '1.0.0';
 const ANNA_BOSCH_YOUTUBE_URL = 'https://www.youtube.com/@annabosch3695';
 const EDU_AID_URL = 'https://edu-aid.co.za';
 
@@ -22,9 +19,11 @@ interface SettingsScreenProps {
   navigation: any;
 }
 
-const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
+const SettingsScreen: React.FC<SettingsScreenProps> = () => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(20)).current;
+  const [gateVisible, setGateVisible] = useState(false);
+  const pendingUrl = useRef<{ url: string; label: string } | null>(null);
 
   useEffect(() => {
     Animated.parallel([
@@ -42,7 +41,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
     ]).start();
   }, []);
 
-  const handleOpenURL = async (url: string, label: string) => {
+  const openUrl = async (url: string, label: string) => {
     try {
       const supported = await Linking.canOpenURL(url);
       if (supported) {
@@ -50,95 +49,128 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
       } else {
         Alert.alert('Error', `Unable to open ${label}. Please check the URL.`);
       }
-    } catch (error) {
+    } catch {
       Alert.alert('Error', `Failed to open ${label}. Please try again later.`);
     }
   };
 
+  const requestExternalLink = (url: string, label: string) => {
+    pendingUrl.current = { url, label };
+    setGateVisible(true);
+  };
+
+  const handleGateSuccess = () => {
+    setGateVisible(false);
+    const pending = pendingUrl.current;
+    pendingUrl.current = null;
+    if (pending) {
+      void openUrl(pending.url, pending.label);
+    }
+  };
+
+  const handleGateCancel = () => {
+    setGateVisible(false);
+    pendingUrl.current = null;
+  };
+
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Animated.View
-        style={[
-          {
-            opacity: fadeAnim,
-            transform: [{ translateY: slideAnim }],
-          },
-        ]}
-      >
-        {/* Early Access Notice */}
-        <View style={styles.section}>
-          <View style={styles.noticeBanner}>
-            <Text style={styles.noticeTitle}>Early Access</Text>
-            <Text style={styles.noticeText}>
-              You're using an early-access version. Free access ends on {EARLY_ACCESS_END_DATE}.
+    <>
+      <ScrollView contentContainerStyle={styles.container}>
+        <Animated.View
+          style={[
+            {
+              opacity: fadeAnim,
+              transform: [{ translateY: slideAnim }],
+            },
+          ]}
+        >
+          <View style={styles.section}>
+            <View style={styles.noticeBanner}>
+              <Text style={styles.noticeTitle}>About this release</Text>
+              <Text style={styles.noticeText}>
+                You are using version {APP_CONFIG.version} of Klinkende Klanke. Content and
+                features may be updated in future releases.
+              </Text>
+            </View>
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Legal</Text>
+            <View style={styles.linkContainer}>
+              <TouchableOpacity
+                style={styles.linkButton}
+                onPress={() =>
+                  requestExternalLink(APP_CONFIG.privacyPolicyUrl, 'Privacy Policy')
+                }
+                activeOpacity={0.7}
+              >
+                <Text style={styles.linkText}>Privacy Policy</Text>
+                <Text style={styles.linkArrow}>›</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.linkButton, styles.linkButtonLast]}
+                onPress={() => requestExternalLink(APP_CONFIG.termsOfUseUrl, 'Terms of Use')}
+                activeOpacity={0.7}
+              >
+                <Text style={styles.linkText}>Terms of Use</Text>
+                <Text style={styles.linkArrow}>›</Text>
+              </TouchableOpacity>
+            </View>
+            <Text style={styles.legalHint}>
+              External links require a short grown-up check (parental gate).
             </Text>
           </View>
-        </View>
 
-        {/* Legal Links Section */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Legal</Text>
-          <View style={styles.linkContainer}>
-            <TouchableOpacity
-              style={styles.linkButton}
-              onPress={() => handleOpenURL(PRIVACY_POLICY_URL, 'Privacy Policy')}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.linkText}>Privacy Policy</Text>
-              <Text style={styles.linkArrow}>›</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.linkButton, styles.linkButtonLast]}
-              onPress={() => handleOpenURL(TERMS_OF_USE_URL, 'Terms of Use')}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.linkText}>Terms of Use</Text>
-              <Text style={styles.linkArrow}>›</Text>
-            </TouchableOpacity>
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>About</Text>
+            <View style={styles.infoContainer}>
+              <Text style={styles.infoLabel}>App Version</Text>
+              <Text style={styles.infoValue}>{APP_CONFIG.version}</Text>
+            </View>
+            <View style={styles.infoContainer}>
+              <Text style={styles.infoLabel}>App Name</Text>
+              <Text style={styles.infoValue}>{APP_CONFIG.name}</Text>
+            </View>
           </View>
-        </View>
 
-        {/* App Information Section */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>About</Text>
-          <View style={styles.infoContainer}>
-            <Text style={styles.infoLabel}>App Version</Text>
-            <Text style={styles.infoValue}>{APP_VERSION}</Text>
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Credits</Text>
+            <View style={styles.creditContainer}>
+              <Text style={styles.creditText}>
+                Special thanks to <Text style={styles.creditName}>Anna A Bosch</Text> for creating
+                the songs to make the app possible.
+              </Text>
+              <TouchableOpacity
+                onPress={() =>
+                  requestExternalLink(ANNA_BOSCH_YOUTUBE_URL, 'Anna A Bosch YouTube')
+                }
+                activeOpacity={0.7}
+              >
+                <Text style={styles.creditLink}>Visit YouTube Channel ›</Text>
+              </TouchableOpacity>
+            </View>
+            <View style={styles.creditContainer}>
+              <Text style={styles.creditText}>
+                Special thanks to <Text style={styles.creditName}>Edu-Aid</Text> for allowing use
+                of their fonts in our app.
+              </Text>
+              <TouchableOpacity
+                onPress={() => requestExternalLink(EDU_AID_URL, 'Edu-Aid')}
+                activeOpacity={0.7}
+              >
+                <Text style={styles.creditLink}>Visit edu-aid.co.za ›</Text>
+              </TouchableOpacity>
+            </View>
           </View>
-          <View style={styles.infoContainer}>
-            <Text style={styles.infoLabel}>App Name</Text>
-            <Text style={styles.infoValue}>Klinkende Klanke</Text>
-          </View>
-        </View>
+        </Animated.View>
+      </ScrollView>
 
-        {/* Credits Section */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Credits</Text>
-          <View style={styles.creditContainer}>
-            <Text style={styles.creditText}>
-              Special thanks to <Text style={styles.creditName}>Anna A Bosch</Text> for creating the songs to make the app possible.
-            </Text>
-            <TouchableOpacity
-              onPress={() => handleOpenURL(ANNA_BOSCH_YOUTUBE_URL, 'Anna A Bosch YouTube')}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.creditLink}>Visit YouTube Channel ›</Text>
-            </TouchableOpacity>
-          </View>
-          <View style={styles.creditContainer}>
-            <Text style={styles.creditText}>
-              Special thanks to <Text style={styles.creditName}>Edu-Aid</Text> for allowing use of their fonts in our app.
-            </Text>
-            <TouchableOpacity
-              onPress={() => handleOpenURL(EDU_AID_URL, 'Edu-Aid')}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.creditLink}>Visit edu-aid.co.za ›</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Animated.View>
-    </ScrollView>
+      <ParentalGateModal
+        visible={gateVisible}
+        onCancel={handleGateCancel}
+        onSuccess={handleGateSuccess}
+      />
+    </>
   );
 };
 
@@ -212,6 +244,12 @@ const styles = StyleSheet.create({
     color: '#4A90E2',
     fontFamily: 'EduAidBold',
   },
+  legalHint: {
+    marginTop: 10,
+    fontSize: 14,
+    color: '#7F8C8D',
+    fontFamily: 'EduAidSolid',
+  },
   infoContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -274,4 +312,3 @@ const styles = StyleSheet.create({
 });
 
 export default SettingsScreen;
-

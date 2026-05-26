@@ -7,8 +7,9 @@ import HomeScreen from './src/screens/HomeScreen';
 import LetterDetailScreen from './src/screens/LetterDetailScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
 import SettingsIcon from './src/components/SettingsIcon';
+import type { RootStackParamList } from './src/navigation/types';
 
-const Stack = createNativeStackNavigator();
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   const [fontsLoaded] = useFonts({
@@ -32,14 +33,13 @@ export default function App() {
             fontWeight: 'bold',
             fontFamily: 'EduAidBold',
           },
-          // Hide the back button text (e.g. "Klinkende Klanke") on child screens
           headerBackTitleVisible: false,
         }}
       >
-        <Stack.Screen 
-          name="Home" 
+        <Stack.Screen
+          name="Home"
           component={HomeScreen}
-          options={({ navigation }: any) => ({
+          options={({ navigation }) => ({
             title: 'Klinkende Klanke',
             headerRight: () => (
               <TouchableOpacity
@@ -51,15 +51,12 @@ export default function App() {
             ),
           })}
         />
-        <Stack.Screen 
-          name="LetterDetail" 
+        <Stack.Screen
+          name="LetterDetail"
           component={LetterDetailScreen}
-          options={({ route }: any) => {
-            const params = route.params as { letter: string } | undefined;
-            return {
-              title: `Letter ${params?.letter?.toUpperCase() || 'A'}`,
-            };
-          }}
+          options={({ route }) => ({
+            title: `Letter ${route.params.letter.toUpperCase()}`,
+          })}
         />
         <Stack.Screen
           name="Settings"
@@ -70,4 +67,3 @@ export default function App() {
     </NavigationContainer>
   );
 }
-

@@ -1,64 +1,74 @@
-# Afrikaans Phonics MVP
+# Klinkende Klanke
 
-A React Native Expo app for teaching Afrikaans phonics, similar to Jolly Phonics. This MVP focuses on the letter A.
+An Expo React Native app for teaching Afrikaans phonics (letters, stories, songs, and actions).
 
 ## Features
 
-- **Home Screen**: Clean alphabet grid (currently showing letter A)
-- **Story Card**: Short Afrikaans story related to the letter
-- **Formation Card**: Interactive letter tracing functionality
-- **Song Card**: Song lyrics with audio playback
-- **Action Card**: Visual action image for the letter
+- Alphabet home screen with animated letter buttons
+- Per-letter story and song screens with audio playback
+- Settings with legal links, credits, and a parental gate for external URLs
+- Offline-first: content is bundled in the app
 
 ## Setup
 
-1. Install dependencies:
 ```bash
 npm install
-```
-
-2. Start the Expo development server:
-```bash
 npm start
 ```
 
-3. Run on iOS simulator:
+Run on a device or simulator:
+
 ```bash
 npm run ios
-```
-
-4. Run on Android emulator:
-```bash
 npm run android
 ```
 
-## Project Structure
+Typecheck:
+
+```bash
+npm run typecheck
+```
+
+## Store release checklist
+
+Before submitting to the App Store or Google Play:
+
+1. **Host legal pages** — Upload `legal/privacy-policy.html` and `legal/terms-of-use.html` to your website, then set the live URLs in `app.json` under `expo.extra` (`privacyPolicyUrl`, `termsOfUseUrl`).
+2. **Add support contact** — Replace the contact placeholders in the legal HTML files.
+3. **EAS Build** — Install the CLI (`npm i -g eas-cli`), log in (`eas login`), configure the project (`eas build:configure`), then run `npm run build:production`.
+4. **Developer accounts** — Apple Developer Program and Google Play Console.
+5. **Licenses** — Confirm written permission to distribute Anna Bosch songs and Edu-Aid fonts in the app.
+6. **Store listings** — Screenshots, descriptions, age rating, and data-safety forms (declare no user data collection if accurate).
+
+### App identifiers
+
+Configured in `app.json`:
+
+- iOS bundle ID: `za.co.klinkendeklanke.app`
+- Android package: `za.co.klinkendeklanke.app`
+
+Change these if you use a different domain or organization.
+
+## Project structure
 
 ```
-├── App.tsx                 # Main app entry with navigation
+├── App.tsx
+├── app.json
+├── eas.json
+├── legal/                  # Privacy policy & terms (host on your site)
+├── assets/                 # Icons, splash, fonts
 ├── src/
+│   ├── config/appConfig.ts
+│   ├── navigation/types.ts
 │   ├── screens/
-│   │   ├── HomeScreen.tsx          # Alphabet grid home screen
-│   │   └── LetterDetailScreen.tsx  # Letter detail with tabs
 │   └── components/
-│       ├── StoryCard.tsx           # Story display component
-│       ├── FormationCard.tsx       # Letter tracing component
-│       ├── SongCard.tsx            # Song with audio player
-│       └── ActionCard.tsx          # Action image display
-├── assets/
-│   ├── audio/
-│   │   └── letter-a.wav           # Audio file for letter A
-│   └── images/
-│       └── letter-a-action.png     # Action image for letter A
-├── actions/                        # Original action images
-├── songs/                          # Original song files
-└── words/                          # Original lyrics files
+├── songs/                  # Letter audio
+├── actions/                # Action images
+└── artwork/                # Song artwork
 ```
 
-## Technologies Used
+## Technologies
 
-- React Native with Expo
-- React Navigation
-- expo-av (for audio playback)
-- react-native-svg (for letter tracing)
-
+- React Native with Expo SDK 54
+- React Navigation (native stack)
+- expo-audio, expo-font, expo-asset

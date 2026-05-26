@@ -7,7 +7,7 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/images/logo.jpg",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#F0F4F8"
     },
@@ -15,17 +15,32 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "bundleIdentifier": "za.co.klinkendeklanke.app",
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "za.co.klinkendeklanke.app",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#F0F4F8"
       }
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "privacyPolicyUrl": "https://klinkendeklanke.co.za/privacy-policy.html",
+      "termsOfUseUrl": "https://klinkendeklanke.co.za/terms-of-use.html"
+    },
+    "plugins": [
+      "expo-asset",
+      "expo-audio",
+      "expo-font"
+    ]
   }
 }
-

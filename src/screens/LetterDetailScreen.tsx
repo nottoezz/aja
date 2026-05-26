@@ -1,18 +1,13 @@
 import React from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import StoryCard from '../components/StoryCard';
 import SongCard from '../components/SongCard';
+import type { RootStackParamList } from '../navigation/types';
 
-interface LetterDetailScreenProps {
-  route: {
-    params: {
-      letter: string;
-    };
-  };
-  navigation: any;
-}
+type LetterDetailScreenProps = NativeStackScreenProps<RootStackParamList, 'LetterDetail'>;
 
-const LetterDetailScreen: React.FC<LetterDetailScreenProps> = ({ route, navigation }) => {
+const LetterDetailScreen: React.FC<LetterDetailScreenProps> = ({ route }) => {
   const { letter } = route.params;
 
   return (
