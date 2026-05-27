@@ -1,0 +1,14 @@
+# Not needed for native builds (Metro only bundles imported files)
+docs/
+legal/
+words/
+stories/
+README.md
+
+# Git and editor
+.git/
+.cursor/
+*.md
+
+# Dev caches
+.expo/

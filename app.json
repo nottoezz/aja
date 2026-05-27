@@ -16,7 +16,6 @@
     ],
     "ios": {
       "bundleIdentifier": "za.co.klinkendeklanke.app",
-      "buildNumber": "1",
       "supportsTablet": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -24,7 +23,6 @@
     },
     "android": {
       "package": "za.co.klinkendeklanke.app",
-      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F0F4F8"
@@ -34,8 +32,11 @@
       "favicon": "./assets/favicon.png"
     },
     "extra": {
-      "privacyPolicyUrl": "https://klinkendeklanke.co.za/privacy-policy.html",
-      "termsOfUseUrl": "https://klinkendeklanke.co.za/terms-of-use.html"
+      "privacyPolicyUrl": "https://klinkende-klanke.co.za/privacy-policy.html",
+      "termsOfUseUrl": "https://klinkende-klanke.co.za/terms-of-use.html",
+      "eas": {
+        "projectId": "52786210-d7eb-4004-9438-8c1a2fa9e87e"
+      }
     },
     "plugins": [
       "expo-asset",

@@ -11,6 +11,6 @@ export const APP_CONFIG = {
   name: Constants.expoConfig?.name ?? 'Klinkende Klanke',
   version: Constants.expoConfig?.version ?? '1.0.0',
   privacyPolicyUrl:
-    extra.privacyPolicyUrl ?? 'https://klinkendeklanke.co.za/privacy-policy.html',
-  termsOfUseUrl: extra.termsOfUseUrl ?? 'https://klinkendeklanke.co.za/terms-of-use.html',
+    extra.privacyPolicyUrl ?? 'https://klinkende-klanke.co.za/privacy-policy.html',
+  termsOfUseUrl: extra.termsOfUseUrl ?? 'https://klinkende-klanke.co.za/terms-of-use.html',
 };

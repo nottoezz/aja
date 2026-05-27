@@ -13,7 +13,7 @@ import { APP_CONFIG } from '../config/appConfig';
 import ParentalGateModal from '../components/ParentalGateModal';
 
 const ANNA_BOSCH_YOUTUBE_URL = 'https://www.youtube.com/@annabosch3695';
-const EDU_AID_URL = 'https://edu-aid.co.za';
+const EDU_FONT_URL = 'https://edu-font.co.za';
 
 interface SettingsScreenProps {
   navigation: any;
@@ -117,7 +117,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = () => {
               </TouchableOpacity>
             </View>
             <Text style={styles.legalHint}>
-              External links require a short grown-up check (parental gate).
+              External links require a grown-up to press and hold to continue.
             </Text>
           </View>
 
@@ -151,14 +151,14 @@ const SettingsScreen: React.FC<SettingsScreenProps> = () => {
             </View>
             <View style={styles.creditContainer}>
               <Text style={styles.creditText}>
-                Special thanks to <Text style={styles.creditName}>Edu-Aid</Text> for allowing use
+                Special thanks to <Text style={styles.creditName}>Edu-Font</Text> for allowing use
                 of their fonts in our app.
               </Text>
               <TouchableOpacity
-                onPress={() => requestExternalLink(EDU_AID_URL, 'Edu-Aid')}
+                onPress={() => requestExternalLink(EDU_FONT_URL, 'Edu-Font')}
                 activeOpacity={0.7}
               >
-                <Text style={styles.creditLink}>Visit edu-aid.co.za ›</Text>
+                <Text style={styles.creditLink}>Visit edu-font.co.za ›</Text>
               </TouchableOpacity>
             </View>
           </View>
