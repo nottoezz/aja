@@ -2,8 +2,8 @@
 // Strokes themselves live with each letter, in content/<Letter>/letter.json.
 //
 // Coordinates are font units (2048 per em) with y pointing DOWN, x as in the
-// font: a letter's left edge is near 0 and its width is about its `advance`
-// in glyphs.json. See content/README.md for how to draw strokes.
+// font: a letter's left edge is near 0; glyphs.json has its drawn `left`
+// and `right` edges. See content/README.md for how to draw strokes.
 //
 // Keep this file free of imports: scripts/content.mjs reads it with Node.
 

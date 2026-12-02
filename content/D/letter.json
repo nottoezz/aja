@@ -1,5 +1,14 @@
 {
   "story": "Anna, Bertie en Carla gaan soek die dassie wat by die donkie kraal bly. Die dassie loer vir hulle deur die bos langs die doringdraad. Die donkie probeer om die druiwe wat langs die doringdraad groei te steel.",
   "lyrics": "D  d\nd  d  d  d  d\nEk  soek  na  my  dassie\nMy  dassie\nMy  dassie\nEk  soek  na  my  dassie\nd  d  d  d  d\n",
-  "actionDescription": "Soek saam na die dassie: wys rond met jou vinger asof jy hom soek agter klippe en bome."
+  "actionDescription": "Soek saam na die dassie: wys rond met jou vinger asof jy hom soek agter klippe en bome.",
+  "tracing": {
+    "d": [
+      "M582 910 A310 310 0 1 0 737 1178 L737 97 L737 1551"
+    ],
+    "D": [
+      "M143 42 L143 1550",
+      "M143 114 L440 114 C900 114 1152 400 1152 790 C1152 1200 880 1479 440 1479 L143 1479"
+    ]
+  }
 }

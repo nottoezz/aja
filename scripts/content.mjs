@@ -165,10 +165,13 @@ const glyphs = {};
 for (const char of CHARS) {
   const glyph = font.charToGlyph(char);
   const p = glyph.getPath(0, TOP, font.unitsPerEm);
+  const box = p.getBoundingBox();
   glyphs[char] = {
     d: p.toPathData(1),
-    advance: glyph.advanceWidth,
-    descends: p.getBoundingBox().y2 > LINES.base + 60,
+    // Drawn extent, which can overhang the letter's spacing (f's hook, j's tail).
+    left: Math.round(box.x1),
+    right: Math.round(box.x2),
+    descends: box.y2 > LINES.base + 60,
   };
 }
 fs.writeFileSync(path.join(root, 'src/data/tracing/glyphs.json'), JSON.stringify(glyphs, null, 2) + '\n');
@@ -179,8 +182,8 @@ const HEIGHT = LINES.descender + 150;
 const cell = (char) => {
   const g = glyphs[char];
   const strokes = strokesFor[char] ?? [];
-  const width = Math.max(g.advance + 300, 1100);
-  const x0 = (g.advance - width) / 2;
+  const width = Math.max(g.right - g.left + 400, 1100);
+  const x0 = (g.left + g.right - width) / 2;
   const grid = [];
   for (let x = Math.ceil(x0 / 100) * 100; x < x0 + width; x += 100) {
     grid.push(`<line x1="${x}" x2="${x}" y1="0" y2="${HEIGHT}" class="grid${x % 500 ? '' : ' major'}"/>`);

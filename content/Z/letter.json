@@ -1,5 +1,13 @@
 {
   "story": "Anna loop na die blommeveld toe. Die lelies by die byekorf is vol bye wat zoem. Dit laat Anna dink aan die liedjie van Ziezie die zoemende bytjie. Sy probeer die liedjie van Ziezie die bytjie in Zoeloe te sing.",
   "lyrics": "Z  z\nz  z  z  z\nHey  ziekkie  zimba \nzimba zimba \nHey  ziekie  zimba \nzimba, zoem \nHey  ziekkie  zimba \nzimba zimba \nHey  ziekie  zimba \nzimba  zoem\nSo  dans  Ziezie  bytjie \nSo  dans  Ziezie  by\n",
-  "actionDescription": "Dans en zoem soos 'n bytjie saam met die zimba-liedjie."
+  "actionDescription": "Dans en zoem soos 'n bytjie saam met die zimba-liedjie.",
+  "tracing": {
+    "z": [
+      "M60 862 L600 862 L120 1487 L655 1487"
+    ],
+    "Z": [
+      "M90 128 L860 128 L115 1472 L930 1472"
+    ]
+  }
 }

@@ -4,5 +4,16 @@
   ],
   "story": "Carla, Anna se niggie, sien die bokke en klap haar hande ‘n klomp keer. Carla bly op Calidon en het ook op die plaas kom kuier. Carla vertel vir Anna en Bertie van die kameelperd en die krokodil wat sy in die Krugerwildtuin gesien het.",
   "lyrics": "C  c        K  k\nc  c  k  k\nCarla  klap  jou  hande\nKlap  klap  klap\nc  c  c\nCarla  klap  jou  hande\nk  k  k  k  k\n",
-  "actionDescription": "Klap jou hande saam met Carla: hou jou hande oop en klap ritmies soos in die liedjie."
+  "actionDescription": "Klap jou hande saam met Carla: hou jou hande oop en klap ritmies soos in die liedjie.",
+  "tracing": {
+    "k": [
+      "M135 45 L135 1553",
+      "M643 805 L330 1060 L676 1553"
+    ],
+    "K": [
+      "M143 39 L143 1550",
+      "M1004 39 L230 840",
+      "M439 705 L990 1550"
+    ]
+  }
 }

@@ -4,11 +4,11 @@
   "actionDescription": "Maak soos Anna wat 'n appel eet: hou jou hand soos 'n appel en bring dit na jou mond toe, happie vir happie.",
   "tracing": {
     "a": [
-      "M582 910 A310 310 0 1 0 737 1178 L737 797 L737 1551"
+      "M582 910 A310 310 0 1 0 737 1178 L737 847 L737 1551"
     ],
     "A": [
-      "M745 110 L149 1551",
-      "M745 110 L1339 1551",
+      "M745 75 L149 1551",
+      "M745 75 L1339 1551",
       "M452 818 L1037 818"
     ]
   }

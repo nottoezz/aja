@@ -1,5 +1,15 @@
 {
   "story": "Anna hoor die taxi wat vir Carla kom oplaai. Carla moet hospitaal toe gaan om X-strale te laat neem. Oom Pieter is die taxi drywer. Soos die taxi wegry hoor jy net „x-x-x“. Hennie die hond jaag die taxi wat wegtrek.",
   "lyrics": "X  x\nx  x  x  x\nX  x  kliek  die taxi  wiele,  taxi  wiele,  taxi  wiele\nX  x  kliek  die taxi  wiele,  soos  ‘n  saksofoon\n",
-  "actionDescription": "Beweeg jou arms soos taxi-wiele wat kliek en speel-lug-saksofoon."
+  "actionDescription": "Beweeg jou arms soos taxi-wiele wat kliek en speel-lug-saksofoon.",
+  "tracing": {
+    "x": [
+      "M150 798 L657 1551",
+      "M651 798 L120 1551"
+    ],
+    "X": [
+      "M180 42 L1191 1550",
+      "M1180 42 L166 1550"
+    ]
+  }
 }

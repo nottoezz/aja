@@ -1,5 +1,13 @@
 {
   "story": "Anna, Rassie en Susan sien ‘n wurm. Susan noem die wurm Urm. Rassie tel vir Urm die wurm op en sit hom in ‘n blik wat soos ‘n bus lyk. Hy wil hom vir sy Oupa Uppie gaan wys wie kom kuier het uit Utrecht.",
   "lyrics": "U  u\nu  u\nUrm,  urm,  urm  is  'n  wurm\nUrm,  urm,  urm  is  'n  wurm\nUrm,  urm,  urm  is  'n  wurm\nHy  kan  krimp  en  strek.\nu\nUrm,  urm,  urm  is  'n  wurm\nUrm,  urm,  urm  is  'n  wurm\nUrm,  urm,  urm  is  'n  wurm\nHy  kan  krimp  en  strek\n",
-  "actionDescription": "Beweeg jou lyf soos 'n wurm wat krimp en weer strek."
+  "actionDescription": "Beweeg jou lyf soos 'n wurm wat krimp en weer strek.",
+  "tracing": {
+    "u": [
+      "M142 797 L142 1186 C142 1380 260 1488 430 1488 C600 1488 727 1380 727 1190 L727 847 L727 1551"
+    ],
+    "U": [
+      "M141 46 L141 1003 C160 1340 330 1471 552 1471 C800 1471 990 1330 1008 1003 L1008 96 L1008 1545"
+    ]
+  }
 }

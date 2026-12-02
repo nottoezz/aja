@@ -1,5 +1,16 @@
 {
   "story": "Ouma Ester roep vir Anna, Bertie en Carla om emmers vol ertjies te dra. Op pad huis toe sien hulle enkele erdwurms uit die grond uitkruip. Carla se elmboog word seer. Die kinders sit die emmers ertjies in die kombuis neer.",
   "lyrics": "E  e\ne  e  e  e\nEmmers  vol  ertjies\nEmmers  vol  ertjies\nNou  is  my  elmboog  seer\ne \n",
-  "actionDescription": "Skep met jou arm soos 'n emmer vol ertjies totdat jou elmboog 'seer' voel."
+  "actionDescription": "Skep met jou arm soos 'n emmer vol ertjies totdat jou elmboog 'seer' voel.",
+  "tracing": {
+    "e": [
+      "M190 1170 L726 1176 A308 308 0 1 0 690 1321"
+    ],
+    "E": [
+      "M145 36 L145 1550",
+      "M145 110 L920 110",
+      "M145 790 L700 790",
+      "M145 1476 L930 1476"
+    ]
+  }
 }

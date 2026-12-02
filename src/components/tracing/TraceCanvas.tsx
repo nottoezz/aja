@@ -90,7 +90,7 @@ const TraceCanvas: React.FC<TraceCanvasProps> = ({
   onLetterDone,
 }) => {
   const { strokes } = letter;
-  const left = (letter.advance - view.width) / 2;
+  const left = (letter.left + letter.right - view.width) / 2;
 
   // Tracing state lives in refs so the pan responder (made once) sees it;
   // `repaint` redraws after each change.
@@ -256,10 +256,11 @@ const TraceCanvas: React.FC<TraceCanvasProps> = ({
       tracing.current = false;
       return;
     }
-    if (best <= cur) return;
-    progress.current[s] = best;
+    if (best > cur) progress.current[s] = best;
 
-    if (length - along[best] <= END_SLACK) {
+    // Done once near the end. A dot (the top of i or j) is shorter than the
+    // slack, so touching it is enough.
+    if (length - along[progress.current[s]] <= END_SLACK) {
       progress.current[s] = points.length - 1;
       tracing.current = false;
       if (s + 1 < strokes.length) {

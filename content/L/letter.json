@@ -1,5 +1,13 @@
 {
   "story": "Anna en Linda loop in die lente langs die lelies waar die likkewaan vir hulle lê en loer. Anna het lekkers in haar sak en sy gee vir Linda een om aan te suig. Skielik skrik Linda vir die likkewaan wat lewendig weg skarrel. Linda verstik amper aan haar lekker van die skrik.",
   "lyrics": "L  l\nl  l\nDis  heerlike  lente  die  winter’s verby\nVelde  vol  lelies  vir  jou  en  vir  my\nSaam  sing  ons  liedjies,  la  la la  la  la\nSaam  sing  ons  liedjies,  la  la la  la  la\n",
-  "actionDescription": "Swaai jou arms soos blomme in die lente en sing die la-la-deel saam."
+  "actionDescription": "Swaai jou arms soos blomme in die lente en sing die la-la-deel saam.",
+  "tracing": {
+    "l": [
+      "M135 48 L135 1552"
+    ],
+    "L": [
+      "M144 41 L144 1477 L900 1477"
+    ]
+  }
 }

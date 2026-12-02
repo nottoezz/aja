@@ -29,7 +29,7 @@ Then commit the folder together with `src/data/content.generated.ts`.
   "lyrics": "A  a\na  a  a  a\nAnna  eet  ‘n  appel\n",
   "actionDescription": "Maak soos Anna wat 'n appel eet ...",
   "tracing": {
-    "a": ["M582 910 A310 310 0 1 0 737 1178 L737 797 L737 1551"],
+    "a": ["M582 910 A310 310 0 1 0 737 1178 L737 847 L737 1551"],
     "A": ["M745 110 L149 1551", "M745 110 L1339 1551", "M452 818 L1037 818"]
   }
 }
@@ -71,12 +71,15 @@ direction the pen moves, along the middle of the letter's line.
 Tips:
 
 - One continuous movement is one path. `a` is a single stroke ("around, up,
-  down"): `M582 910 A310 310 0 1 0 737 1178 L737 797 L737 1551`.
+  down"): `M582 910 A310 310 0 1 0 737 1178 L737 847 L737 1551`.
 - Where a curve flows into a line, end the curve where it already points
   that way, so the demo doesn't jerk. The `a` circle ends at 3 o'clock,
   where it heads straight up into the stem.
 - Going back over a line (up then down a stem) is fine: the child must do
-  the "up" before the "down" counts.
+  the "up" before the "down" counts. Turn about 50 units inside the letter
+  rather than right at its edge, so small fingers can reach the turn.
+- A dot (on i and j) is a tiny stroke, like `M148 465 L148 495`. Touching it
+  is enough.
 - Writing lines (y): top 45, middle 797, baseline 1551, tails 2300. They're
   set in `src/data/tracing/lines.ts`.
 - Check the order and direction with the way the school teaches the letter.

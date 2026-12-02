@@ -1,5 +1,13 @@
 {
   "story": "Uit ‘n emmer ertjies klim daar ‘n goud geel gogga en vlieg in Anna se keel af. Sy probeer om dit uit te gorrel. Bertie vind dit baie grappig en Carla giggel. Frits roep vir ouma Ester en oupa Gawie om gou te kom help.",
   "lyrics": "G  g\ng  g  g\nDaar’s  ‘n  gogga  in  my  keel\ng  g  g\nDaar’s  ‘n  gogga  in  my  keel\ng  g  g  g\nGogga in my keel\nGogga  in  my  keel\nGou  gou  gou  g  hom uit\n",
-  "actionDescription": "Maak soos 'n gogga in jou keel wat jy gou-gou probeer uitkry met grappige keelgeluide."
+  "actionDescription": "Maak soos 'n gogga in jou keel wat jy gou-gou probeer uitkry met grappige keelgeluide.",
+  "tracing": {
+    "g": [
+      "M599 905 A308 308 0 1 0 753 1172 L756 847 L756 1961 C740 2150 600 2229 450 2229 C300 2229 180 2150 156 2000"
+    ],
+    "G": [
+      "M1230 430 C1120 210 920 109 700 109 C360 109 148 400 148 790 C148 1200 380 1475 690 1475 C900 1475 1080 1380 1160 1240 C1200 1170 1228 1100 1228 1000 L1228 832 L1228 1548"
+    ]
+  }
 }

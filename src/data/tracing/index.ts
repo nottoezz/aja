@@ -19,8 +19,9 @@ export interface TraceLetter {
   char: string;
   /** Filled outline of the letter, from the app's font. */
   outline: string;
-  /** Letter width, for centring it on the canvas. */
-  advance: number;
+  /** Left and right edges of the drawn letter, for centring it on the canvas. */
+  left: number;
+  right: number;
   /** True when it has a tail below the baseline (g, j, p, q, y). */
   descends: boolean;
   /** The SVG paths from the letter's letter.json, in writing order. */
@@ -46,14 +47,15 @@ const cache = new Map<string, TraceLetter>();
 
 function load(char: string): TraceLetter | undefined {
   const strokePaths = TRACING_STROKES[char];
-  const glyph = (glyphs as Record<string, { d: string; advance: number; descends: boolean }>)[char];
+  const glyph = (glyphs as Record<string, { d: string; left: number; right: number; descends: boolean }>)[char];
   if (!strokePaths || !glyph) return undefined;
   let letter = cache.get(char);
   if (!letter) {
     letter = {
       char,
       outline: glyph.d,
-      advance: glyph.advance,
+      left: glyph.left,
+      right: glyph.right,
       descends: glyph.descends,
       strokePaths,
       strokes: strokePaths.map(sample),

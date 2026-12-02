@@ -1,5 +1,13 @@
 {
   "story": "Anna en Rassie kyk hoe Anna se sussie, Susan, ‘n swaar streepsak sleep. Die streepsak is vol mielie pitte en sonneblom sade. Susan is op pad om die skarrelende hoenders te gaan voer. ‘n Rot het ‘n gat in die streepsak se hoek gekou. Van die sonneblom sade val uit deur die gat soos Susan die streepsak sleep.",
   "lyrics": "S  s\ns  s  s  s\nSussie  sleep  'n  swaar  sak\nSussie  sleep  'n  swaar  sak\nSussie  sleep  'n  swaar  sak\ns  s  s\nSussie  sleep  'n  swaar  sak\nSussie  sleep  'n  swaar  sak\nSussie  sleep  'n  swaar  sak\n",
-  "actionDescription": "Sleep met jou arms 'n swaar sak agter jou aan soos Sussie."
+  "actionDescription": "Sleep met jou arms 'n swaar sak agter jou aan soos Sussie.",
+  "tracing": {
+    "s": [
+      "M523 990 C510 890 420 858 311 858 C190 858 113 920 113 1000 C113 1100 230 1140 340 1166 C470 1196 540 1250 540 1337 C540 1440 450 1494 315 1494 C190 1494 115 1430 105 1340"
+    ],
+    "S": [
+      "M952 430 C900 230 740 120 545 120 C320 120 171 260 171 428 C171 600 330 700 590 776 C860 850 981 960 981 1133 C981 1330 800 1471 572 1471 C330 1471 170 1350 150 1165"
+    ]
+  }
 }

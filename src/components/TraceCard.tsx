@@ -40,7 +40,7 @@ const TraceCard: React.FC<TraceCardProps> = ({ letter, onTouchActive }) => {
   // One canvas size for every form, so switching between a and A doesn't jump.
   const view = useMemo(
     () => ({
-      width: Math.max(MIN_VIEW_WIDTH, ...forms.map((f) => f.advance + SIDE_ROOM)),
+      width: Math.max(MIN_VIEW_WIDTH, ...forms.map((f) => f.right - f.left + SIDE_ROOM)),
       height: forms.some((f) => f.descends) ? LINES.descender + 130 : LINES.base + 180,
     }),
     [forms],

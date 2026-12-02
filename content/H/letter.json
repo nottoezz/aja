@@ -1,5 +1,15 @@
 {
   "story": "Oupa Gawie het besluit om hoender te braai. Ouma Ester en Oupa Gawie sien vir Hennie die hond wat hyg. Hennie het sy mond verbrand omdat hy die warm hoender van die braai af gesteel het. Hennie hardloop al hygend na sy waterbak toe.",
   "lyrics": "H  h\nh  h \nHond  is   haastig  nou  hyg  hy \nh\nHond  is  haastig  nou  hyg  hy \nh\nHond  is  haastig  nou  hyg  hy \nh\nWant  hy  het  sy  mond  verbrand\nh  h  h  h  h\n",
-  "actionDescription": "Hijg soos 'n haastige hond: asem vinnig in en uit met jou mond oop."
+  "actionDescription": "Hijg soos 'n haastige hond: asem vinnig in en uit met jou mond oop.",
+  "tracing": {
+    "h": [
+      "M136 42 L136 1501 L136 1150 C150 900 300 860 445 860 C620 860 714 970 714 1180 L714 1551"
+    ],
+    "H": [
+      "M144 42 L144 1550",
+      "M1010 42 L1010 1550",
+      "M144 790 L1010 790"
+    ]
+  }
 }

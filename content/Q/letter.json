@@ -1,5 +1,14 @@
 {
   "story": "Anna besef sy het vergeet om Quintin, haar vis, te voer. Quintin die vis is so honger dat hy in die rondte draai, net soos ‘n rat, terwyl hy borrels blaas in sy bak. Anna se tannie Quin het Quintin vir haar as ‘n geskenk gegee.",
   "lyrics": "Q  q\nq  q  q  q\nq  q  q  \nse  Quintin  die  vis\nq  q  q  \nse  Quintin  die  vis\nOm  en  om  net  soos  ‘n  rat\nBlaas  hy borrels  in  sy  bak\n",
-  "actionDescription": "Beweeg jou arm in sirkelbewegings soos 'n rat en maak borrelgeluide soos 'n vis."
+  "actionDescription": "Beweeg jou arm in sirkelbewegings soos 'n rat en maak borrelgeluide soos 'n vis.",
+  "tracing": {
+    "q": [
+      "M597 905 A310 310 0 1 0 752 1173 L755 847 L755 2250 L960 2140"
+    ],
+    "Q": [
+      "M956 196 A543 693 0 1 0 414 1395 A543 693 0 1 0 956 196",
+      "M935 1108 L1260 1548"
+    ]
+  }
 }
