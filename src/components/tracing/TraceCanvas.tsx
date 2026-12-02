@@ -14,6 +14,7 @@ import Svg, { Circle, ClipPath, Defs, G, Line, Path, Text as SvgText } from 'rea
 import { LINES, type Point, type SampledStroke, type TraceLetter } from '../../data/tracing';
 import { FONTS } from '../../theme';
 import { haptic } from './haptics';
+import { USE_NATIVE_DRIVER } from '../../animation';
 
 // ── Tolerances (font units; the letter's x-height is about 750) ─────────────
 const START_TOL = 230; // how close a touch must land to the dot to begin
@@ -139,7 +140,7 @@ const TraceCanvas: React.FC<TraceCanvasProps> = ({
         toValue: 1,
         duration: 1400,
         easing: Easing.out(Easing.quad),
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
     );
     loop.start();
@@ -217,9 +218,9 @@ const TraceCanvas: React.FC<TraceCanvasProps> = ({
     setMode('celebrate');
     haptic('success');
     Animated.sequence([
-      Animated.timing(praise, { toValue: 1, duration: 220, useNativeDriver: true }),
+      Animated.timing(praise, { toValue: 1, duration: 220, useNativeDriver: USE_NATIVE_DRIVER }),
       Animated.delay(800),
-      Animated.timing(praise, { toValue: 0, duration: 220, useNativeDriver: true }),
+      Animated.timing(praise, { toValue: 0, duration: 220, useNativeDriver: USE_NATIVE_DRIVER }),
     ]).start();
     callbacks.current.onLetterDone();
     timer.current = setTimeout(() => {

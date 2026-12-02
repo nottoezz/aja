@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { TouchableOpacity } from 'react-native';
 import { useFonts } from 'expo-font';
+import { setAudioModeAsync } from 'expo-audio';
 import HomeScreen from './src/screens/HomeScreen';
 import LetterDetailScreen from './src/screens/LetterDetailScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
@@ -13,6 +14,14 @@ import { FONTS } from './src/theme';
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
+  // Play songs even when the iPhone's ringer switch is on silent (iOS mutes
+  // apps by default), and pause other apps' music while a song plays.
+  useEffect(() => {
+    setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'doNotMix' }).catch((error) => {
+      if (__DEV__) console.warn('Could not set the audio mode', error);
+    });
+  }, []);
+
   const [fontsLoaded] = useFonts({
     [FONTS.regular]: require('./assets/fonts/EduAidSolid.ttf'),
     [FONTS.bold]: require('./assets/fonts/EduAidBold.ttf'),
