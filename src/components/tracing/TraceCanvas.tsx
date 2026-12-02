@@ -20,7 +20,9 @@ const START_TOL = 230; // how close a touch must land to the dot to begin
 const TRACE_TOL = 190; // how far the finger may wander from the line
 const LOOK_AHEAD = 260; // how far along the line one move may jump
 const END_SLACK = 50; // this close to the end counts as finished
-const INK_WIDTH = 260; // ink is clipped to the letter, so this just needs to cover it
+// Ink is clipped to the letter. Just wider than its line (130 here), so the
+// round tip of the ink doesn't spill into neighbouring parts like the stem of a.
+const INK_WIDTH = 180;
 const DOT_R = 82; // the green dot where the finger goes
 const PULSE_R = 150; // outer radius of the pulse around it
 
@@ -324,6 +326,7 @@ const TraceCanvas: React.FC<TraceCanvasProps> = ({
   const current = strokes[s];
   const head = current.points[progress.current[s]];
   const showGuides = mode === 'trace' && !locked;
+  const complete = locked || strokes.every((st, i) => progress.current[i] === st.points.length - 1);
   const clipId = `trace-clip-${letter.char}`;
   const px = canvasWidth / view.width;
   const right = left + view.width;
@@ -354,22 +357,27 @@ const TraceCanvas: React.FC<TraceCanvasProps> = ({
         {/* The letter as a soft road to write along */}
         <Path d={letter.outline} fill={COLORS.road} />
 
-        {/* Ink written so far (all of it once the stars are earned), clipped to the exact letter */}
-        <G clipPath={`url(#${clipId})`}>
-          {strokes.map((stroke, i) =>
-            locked || progress.current[i] > 0 ? (
-              <Path
-                key={i}
-                d={polyline(stroke.points, locked ? stroke.points.length - 1 : progress.current[i])}
-                stroke={COLORS.ink}
-                strokeWidth={INK_WIDTH}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-            ) : null,
-          )}
-        </G>
+        {/* Ink written so far, clipped to the exact letter. A finished letter is
+            filled whole, so no corner the strokes don't reach stays pale. */}
+        {complete ? (
+          <Path d={letter.outline} fill={COLORS.ink} />
+        ) : (
+          <G clipPath={`url(#${clipId})`}>
+            {strokes.map((stroke, i) =>
+              progress.current[i] > 0 ? (
+                <Path
+                  key={i}
+                  d={polyline(stroke.points, progress.current[i])}
+                  stroke={COLORS.ink}
+                  strokeWidth={INK_WIDTH}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+              ) : null,
+            )}
+          </G>
+        )}
 
         {showGuides && (
           <>
