@@ -66,7 +66,9 @@ direction the pen moves, along the middle of the letter's line.
    clockwise); `Q` and `C` draw curves. You can also draw them in Figma or
    Inkscape over the preview and copy the path.
 3. Run `npm run content` again and reload the preview to check the numbered
-   start dots and arrows.
+   start dots and arrows. It also measures the strokes against the letter
+   and warns if one goes outside it, runs close to its edge, or if the
+   strokes miss part of the letter. It sizes the ink to the letter's line too.
 
 Tips:
 
@@ -78,6 +80,9 @@ Tips:
 - Going back over a line (up then down a stem) is fine: the child must do
   the "up" before the "down" counts. Turn about 50 units inside the letter
   rather than right at its edge, so small fingers can reach the turn.
+- Draw a full circle as three arcs, not two half circles, like `o`:
+  `M570 910 A308 308 0 0 0 108 1177 A308 308 0 0 0 570 1444 A308 308 0 0 0 570 910`.
+  Half circles go wrong when the numbers are rounded.
 - A dot (on i and j) is a tiny stroke, like `M148 465 L148 495`. Touching it
   is enough.
 - Writing lines (y): top 45, middle 797, baseline 1551, tails 2300. They're

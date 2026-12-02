@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import opentype from 'opentype.js';
 import { svgPathProperties } from 'svg-path-properties';
 import { LINES, TOP } from '../src/data/tracing/lines.ts';
+import { measureStrokes } from './glyph-geometry.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const contentDir = path.join(root, 'content');
@@ -24,6 +25,11 @@ const rel = (p) => path.relative(root, p);
 
 const errors = [];
 const warnings = [];
+
+const font = opentype.parse(fs.readFileSync(path.join(root, 'assets/fonts/EduAidSolid.ttf')).buffer);
+// getPath(x, y, size) puts the baseline (font y = 0) at `y`, y pointing down,
+// so font y = TOP lands on tracing y = 0. Font size = unitsPerEm keeps units 1:1.
+const glyphPath = (char) => font.charToGlyph(char).getPath(0, TOP, font.unitsPerEm);
 
 // ── Read and check every letter folder ──────────────────────────────────────
 const REQUIRED_TEXT = ['story', 'lyrics', 'actionDescription'];
@@ -37,6 +43,7 @@ const folders = fs
   .sort();
 
 const letters = []; // { letter, alsoFor, hasArtwork, tracing }
+const brushes = {}; // traced letter form -> line thickness
 const screens = new Map(); // screen letter -> folder letter
 
 for (const letter of folders) {
@@ -116,13 +123,20 @@ for (const letter of folders) {
       errors.push(`${at}: must be a list of SVG paths, one per stroke`);
       continue;
     }
+    let usable = true;
     strokes.forEach((d, i) => {
       try {
         if (!(new svgPathProperties(d).getTotalLength() > 0)) throw new Error('it has no length');
       } catch (e) {
+        usable = false;
         errors.push(`${at}, stroke ${i + 1}: not a usable SVG path (${e.message ?? e})`);
       }
     });
+    if (!usable) continue;
+    // Check the strokes against the letter's shape, and size the ink brush to its line.
+    const { brush, problems } = measureStrokes(glyphPath(char).commands, strokes);
+    brushes[char] = brush;
+    for (const problem of problems) warnings.push(`${at}: ${problem}`);
   }
 
   letters.push({ letter, alsoFor, hasArtwork: files.includes('artwork.png'), tracing });
@@ -156,15 +170,10 @@ const generatedFile = path.join(root, 'src/data/content.generated.ts');
 fs.writeFileSync(generatedFile, generated);
 
 // ── Glyph outlines from the font ────────────────────────────────────────────
-const font = opentype.parse(fs.readFileSync(path.join(root, 'assets/fonts/EduAidSolid.ttf')).buffer);
 const CHARS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-
-// getPath(x, y, size) puts the baseline (font y = 0) at `y`, y pointing down,
-// so font y = TOP lands on tracing y = 0. Font size = unitsPerEm keeps units 1:1.
 const glyphs = {};
 for (const char of CHARS) {
-  const glyph = font.charToGlyph(char);
-  const p = glyph.getPath(0, TOP, font.unitsPerEm);
+  const p = glyphPath(char);
   const box = p.getBoundingBox();
   glyphs[char] = {
     d: p.toPathData(1),
@@ -172,6 +181,8 @@ for (const char of CHARS) {
     left: Math.round(box.x1),
     right: Math.round(box.x2),
     descends: box.y2 > LINES.base + 60,
+    // Thickness of the letter's line, for letters with strokes: the ink brush width.
+    ...(brushes[char] && { brush: brushes[char] }),
   };
 }
 fs.writeFileSync(path.join(root, 'src/data/tracing/glyphs.json'), JSON.stringify(glyphs, null, 2) + '\n');

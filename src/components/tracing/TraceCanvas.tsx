@@ -21,9 +21,13 @@ const START_TOL = 230; // how close a touch must land to the dot to begin
 const TRACE_TOL = 190; // how far the finger may wander from the line
 const LOOK_AHEAD = 260; // how far along the line one move may jump
 const END_SLACK = 50; // this close to the end counts as finished
-// Ink is clipped to the letter. Just wider than its line (130 here), so the
-// round tip of the ink doesn't spill into neighbouring parts like the stem of a.
-const INK_WIDTH = 180;
+// Ink is clipped to the letter and as wide as its line (measured per letter),
+// plus a little so its edges aren't left pale. Any wider and its round tip
+// spills into neighbouring parts of the letter, like the stem of a.
+const INK_EXTRA = 12;
+// Guide dots closer than this to one already shown are left out, so a line
+// that's gone over twice (up and back down a stem) shows one row of dots.
+const DOT_SPACING = 30;
 const DOT_R = 82; // the green dot where the finger goes
 const PULSE_R = 150; // outer radius of the pulse around it
 
@@ -62,6 +66,21 @@ const polyline = (pts: Point[], upto: number) =>
     .slice(0, upto + 1)
     .map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
     .join('');
+
+/**
+ * Guide dots for the part of a stroke still to write, skipping any that would
+ * land on one already placed, so a retraced line or a closed loop shows one
+ * clean row instead of two overlapping ones.
+ */
+function guideDots({ points, dots }: SampledStroke, from: number): Point[] {
+  const shown: Point[] = [];
+  for (const i of dots) {
+    if (i <= from) continue;
+    const p = points[i];
+    if (shown.every((q) => dist(p, q) >= DOT_SPACING)) shown.push(p);
+  }
+  return shown;
+}
 
 /** A small chevron pointing along the stroke, a little way after its start. */
 function directionArrow({ points, along }: SampledStroke, from: number): string {
@@ -371,7 +390,7 @@ const TraceCanvas: React.FC<TraceCanvasProps> = ({
                   key={i}
                   d={polyline(stroke.points, progress.current[i])}
                   stroke={COLORS.ink}
-                  strokeWidth={INK_WIDTH}
+                  strokeWidth={letter.brush + INK_EXTRA}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   fill="none"
@@ -383,15 +402,10 @@ const TraceCanvas: React.FC<TraceCanvasProps> = ({
 
         {showGuides && (
           <>
-            {/* Dotted path and arrow for the stroke to write next */}
-            <Path
-              d={letter.strokePaths[s]}
-              stroke={COLORS.guide}
-              strokeWidth={20}
-              strokeLinecap="round"
-              strokeDasharray="0 44"
-              fill="none"
-            />
+            {/* One row of dots along what's left of the stroke, and an arrow */}
+            {guideDots(current, progress.current[s]).map((p, i) => (
+              <Circle key={i} cx={p.x} cy={p.y} r={10} fill={COLORS.guide} />
+            ))}
             <Path
               d={directionArrow(current, progress.current[s])}
               stroke={COLORS.start}

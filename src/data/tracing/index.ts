@@ -13,6 +13,8 @@ export interface SampledStroke {
   /** Distance along the stroke to each point. */
   along: number[];
   length: number;
+  /** Guide dots along the stroke: the index of the point each sits at. */
+  dots: number[];
 }
 
 export interface TraceLetter {
@@ -24,12 +26,15 @@ export interface TraceLetter {
   right: number;
   /** True when it has a tail below the baseline (g, j, p, q, y). */
   descends: boolean;
-  /** The SVG paths from the letter's letter.json, in writing order. */
-  strokePaths: string[];
+  /** Thickness of the letter's line, measured by `npm run content`: the ink brush width. */
+  brush: number;
+  /** The strokes from the letter's letter.json, in writing order. */
   strokes: SampledStroke[];
 }
 
 const SAMPLE_STEP = 12;
+const DOT_GAP = 44; // between guide dots
+const FALLBACK_BRUSH = 140;
 
 function sample(d: string): SampledStroke {
   const path = new svgPathProperties(d);
@@ -40,14 +45,18 @@ function sample(d: string): SampledStroke {
     const { x, y } = path.getPointAtLength(l);
     return { x, y };
   });
-  return { points, along, length };
+  const dots: number[] = [];
+  for (let i = 0; i < points.length; i++) {
+    if (!dots.length || along[i] - along[dots[dots.length - 1]] >= DOT_GAP) dots.push(i);
+  }
+  return { points, along, length, dots };
 }
 
 const cache = new Map<string, TraceLetter>();
 
 function load(char: string): TraceLetter | undefined {
   const strokePaths = TRACING_STROKES[char];
-  const glyph = (glyphs as Record<string, { d: string; left: number; right: number; descends: boolean }>)[char];
+  const glyph = (glyphs as Record<string, { d: string; left: number; right: number; descends: boolean; brush?: number }>)[char];
   if (!strokePaths || !glyph) return undefined;
   let letter = cache.get(char);
   if (!letter) {
@@ -57,7 +66,7 @@ function load(char: string): TraceLetter | undefined {
       left: glyph.left,
       right: glyph.right,
       descends: glyph.descends,
-      strokePaths,
+      brush: glyph.brush ?? FALLBACK_BRUSH,
       strokes: strokePaths.map(sample),
     };
     cache.set(char, letter);
