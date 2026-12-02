@@ -13,7 +13,9 @@
     "prebuild": "expo prebuild --clean",
     "doctor": "npx expo-doctor",
     "upgrade": "npx expo install expo@latest && npx expo install --fix && npx expo-doctor",
-    "tracing": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/tracing.mjs"
+    "content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/content.mjs",
+    "prestart": "npm run --silent content",
+    "preweb": "npm run --silent content"
   },
   "dependencies": {
     "@react-navigation/native": "^6.1.9",

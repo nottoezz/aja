@@ -1,6 +1,7 @@
 import { svgPathProperties } from 'svg-path-properties';
 import glyphs from './glyphs.json';
-import { LINES, STROKES } from './strokes';
+import { LINES } from './lines';
+import { TRACING_STROKES } from '../letters';
 
 export { LINES };
 
@@ -22,7 +23,7 @@ export interface TraceLetter {
   advance: number;
   /** True when it has a tail below the baseline (g, j, p, q, y). */
   descends: boolean;
-  /** The SVG paths from strokes.ts, in writing order. */
+  /** The SVG paths from the letter's letter.json, in writing order. */
   strokePaths: string[];
   strokes: SampledStroke[];
 }
@@ -44,7 +45,7 @@ function sample(d: string): SampledStroke {
 const cache = new Map<string, TraceLetter>();
 
 function load(char: string): TraceLetter | undefined {
-  const strokePaths = STROKES[char];
+  const strokePaths = TRACING_STROKES[char];
   const glyph = (glyphs as Record<string, { d: string; advance: number; descends: boolean }>)[char];
   if (!strokePaths || !glyph) return undefined;
   let letter = cache.get(char);
@@ -64,7 +65,7 @@ function load(char: string): TraceLetter | undefined {
 
 /**
  * The traceable forms of a letter, lowercase first. Empty when no strokes
- * have been added for it yet (see strokes.ts).
+ * have been added for it yet (see content/README.md).
  */
 export function getTraceLetters(letter: string): TraceLetter[] {
   return [letter.toLowerCase(), letter.toUpperCase()]
