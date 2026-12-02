@@ -9,7 +9,7 @@ import {
   Image,
   ScrollView,
 } from "react-native";
-import { useAudioPlayer } from "expo-audio";
+import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { LETTERS } from "../data/letters";
 
 interface SongCardProps {
@@ -19,6 +19,8 @@ interface SongCardProps {
 const SongCard: React.FC<SongCardProps> = ({ letter }) => {
   const content = LETTERS[letter.toUpperCase()];
   const player = useAudioPlayer(content.songAudio);
+  // `player.playing` is not reactive; the status hook re-renders on changes.
+  const status = useAudioPlayerStatus(player);
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(30)).current;
 
@@ -46,15 +48,19 @@ const SongCard: React.FC<SongCardProps> = ({ letter }) => {
 
   const playSound = async () => {
     try {
-      if (player.playing) {
+      if (status.playing) {
         // Treat pressing the green button while playing as a full stop.
         await player.pause();
         await player.seekTo(0);
       } else {
+        // Start from the beginning again once the song has finished.
+        if (status.didJustFinish || (status.duration > 0 && status.currentTime >= status.duration)) {
+          await player.seekTo(0);
+        }
         await player.play();
       }
     } catch (error) {
-      // Silently handle audio playback errors
+      if (__DEV__) console.warn("Song playback failed", error);
     }
   };
 
@@ -136,7 +142,7 @@ const SongCard: React.FC<SongCardProps> = ({ letter }) => {
             onPressOut={handlePlayPressOut}
           >
             <Text style={styles.buttonText}>
-              {player.playing ? "Stop" : "Speel"}
+              {status.playing ? "Stop" : "Speel"}
             </Text>
           </TouchableOpacity>
         </Animated.View>
