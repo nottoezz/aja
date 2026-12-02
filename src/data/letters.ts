@@ -76,10 +76,6 @@ export const LETTERS: Record<string, LetterContent> = {
     require('../../songs/A.m4a'),
     require('../../actions/A.png'),
     require('../../artwork/A/A.png'),
-    {
-      // A uses the existing letter-a-action illustration
-      actionImage: require('../../assets/images/letter-a-action.png'),
-    },
   ),
   B: createLetterContent(
     BJson,
