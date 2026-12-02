@@ -1,19 +1,11 @@
-import React, { useEffect, useRef } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  ScrollView,
-  Animated,
-} from 'react-native';
-import { LETTERS } from '../data/letters';
-
-interface AnimatedLetterButtonProps {
-  letter: string;
-  index: number;
-  onPress: (letter: string) => void;
-}
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView, Animated } from 'react-native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import ScalePressable from '../components/ScalePressable';
+import { ALPHABET } from '../data/letters';
+import { useEntranceAnimation } from '../hooks/useEntranceAnimation';
+import type { RootStackParamList } from '../navigation/types';
+import { FONTS } from '../theme';
 
 // Color palette for letter buttons - vibrant, kid-friendly colors
 const LETTER_COLORS = [
@@ -45,128 +37,46 @@ const LETTER_COLORS = [
   '#00E676', // Green Accent
 ];
 
-const AnimatedLetterButton: React.FC<AnimatedLetterButtonProps> = ({
-  letter,
-  index,
-  onPress,
-}) => {
-  const buttonScale = useRef(new Animated.Value(1)).current;
-  const buttonFade = useRef(new Animated.Value(0)).current;
-  const buttonSlide = useRef(new Animated.Value(30)).current;
-  
-  // Cycle through colors based on index
-  const buttonColor = LETTER_COLORS[index % LETTER_COLORS.length];
+interface LetterButtonProps {
+  letter: string;
+  index: number;
+  onPress: (letter: string) => void;
+}
 
-  useEffect(() => {
-    Animated.parallel([
-      Animated.timing(buttonFade, {
-        toValue: 1,
-        duration: 500,
-        delay: 300 + index * 100,
-        useNativeDriver: true,
-      }),
-      Animated.spring(buttonSlide, {
-        toValue: 0,
-        tension: 50,
-        friction: 7,
-        delay: 300 + index * 100,
-        useNativeDriver: true,
-      }),
-    ]).start();
-  }, []);
-
-  const handlePressIn = () => {
-    Animated.spring(buttonScale, {
-      toValue: 0.9,
-      useNativeDriver: true,
-    }).start();
-  };
-
-  const handlePressOut = () => {
-    Animated.spring(buttonScale, {
-      toValue: 1,
-      useNativeDriver: true,
-    }).start();
-  };
+const LetterButton: React.FC<LetterButtonProps> = ({ letter, index, onPress }) => {
+  // Buttons appear one after another.
+  const entrance = useEntranceAnimation({ duration: 500, delay: 300 + index * 100 });
 
   return (
-    <Animated.View
-      style={{
-        opacity: buttonFade,
-        transform: [
-          { translateY: buttonSlide },
-          { scale: buttonScale },
-        ],
-      }}
-    >
-      <TouchableOpacity
-        style={[styles.letterButton, { backgroundColor: buttonColor }]}
+    <Animated.View style={entrance}>
+      <ScalePressable
+        pressedScale={0.9}
+        style={[styles.letterButton, { backgroundColor: LETTER_COLORS[index % LETTER_COLORS.length] }]}
         onPress={() => onPress(letter)}
-        onPressIn={handlePressIn}
-        onPressOut={handlePressOut}
         activeOpacity={0.7}
       >
         <Text style={styles.letterText}>{letter}</Text>
-      </TouchableOpacity>
+      </ScalePressable>
     </Animated.View>
   );
 };
 
-interface HomeScreenProps {
-  navigation: any;
-}
+type HomeScreenProps = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
 const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
-  // Get all letter keys and sort them alphabetically so they appear in correct order
-  const alphabet = Object.keys(LETTERS)
-    .filter((l) => /^[A-Z]$/.test(l))
-    .sort();
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-  const slideAnim = useRef(new Animated.Value(20)).current;
-
-  useEffect(() => {
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 800,
-        useNativeDriver: true,
-      }),
-      Animated.spring(slideAnim, {
-        toValue: 0,
-        tension: 50,
-        friction: 8,
-        useNativeDriver: true,
-      }),
-    ]).start();
-  }, []);
-
-  const handleLetterPress = (letter: string) => {
-    navigation.navigate('LetterDetail', { letter });
-  };
+  const headerEntrance = useEntranceAnimation({ offset: 20, duration: 800, friction: 8 });
+  const openLetter = (letter: string) => navigation.navigate('LetterDetail', { letter });
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Animated.View
-        style={[
-          styles.header,
-          {
-            opacity: fadeAnim,
-            transform: [{ translateY: slideAnim }],
-          },
-        ]}
-      >
+      <Animated.View style={[styles.header, headerEntrance]}>
         <Text style={styles.title}>Kies 'n Letter</Text>
         <Text style={styles.subtitle}>Choose a Letter</Text>
       </Animated.View>
-      
+
       <View style={styles.grid}>
-        {alphabet.map((letter, index) => (
-          <AnimatedLetterButton
-            key={letter}
-            letter={letter}
-            index={index}
-            onPress={handleLetterPress}
-          />
+        {ALPHABET.map((letter, index) => (
+          <LetterButton key={letter} letter={letter} index={index} onPress={openLetter} />
         ))}
       </View>
     </ScrollView>
@@ -189,12 +99,12 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#2C3E50',
     marginBottom: 8,
-    fontFamily: 'EduAidBold',
+    fontFamily: FONTS.bold,
   },
   subtitle: {
     fontSize: 20,
     color: '#7F8C8D',
-    fontFamily: 'EduAidSolid',
+    fontFamily: FONTS.regular,
   },
   grid: {
     flexDirection: 'row',
@@ -210,10 +120,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     elevation: 4,
     shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
   },
@@ -221,7 +128,7 @@ const styles = StyleSheet.create({
     fontSize: 56,
     fontWeight: 'bold',
     color: '#FFFFFF',
-    fontFamily: 'EduAidBold',
+    fontFamily: FONTS.bold,
     marginTop: 20, // push text slightly down to center better within the square
   },
 });

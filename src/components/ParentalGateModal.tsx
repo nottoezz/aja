@@ -7,6 +7,7 @@ import {
   Pressable,
   Animated,
 } from 'react-native';
+import { FONTS } from '../theme';
 
 const HOLD_DURATION_MS = 3000;
 const PROGRESS_TRACK_WIDTH = 260;
@@ -115,7 +116,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#2C3E50',
     marginBottom: 8,
-    fontFamily: 'EduAidBold',
+    fontFamily: FONTS.bold,
     alignSelf: 'flex-start',
   },
   subtitle: {
@@ -123,7 +124,7 @@ const styles = StyleSheet.create({
     color: '#34495E',
     lineHeight: 22,
     marginBottom: 24,
-    fontFamily: 'EduAidSolid',
+    fontFamily: FONTS.regular,
     alignSelf: 'flex-start',
   },
   holdButton: {
@@ -141,7 +142,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 18,
     fontWeight: 'bold',
-    fontFamily: 'EduAidBold',
+    fontFamily: FONTS.bold,
   },
   progressTrack: {
     width: PROGRESS_TRACK_WIDTH,
@@ -160,7 +161,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#7F8C8D',
     marginBottom: 16,
-    fontFamily: 'EduAidSolid',
+    fontFamily: FONTS.regular,
   },
   cancelButton: {
     alignItems: 'center',
@@ -169,7 +170,7 @@ const styles = StyleSheet.create({
   cancelText: {
     color: '#7F8C8D',
     fontSize: 16,
-    fontFamily: 'EduAidSolid',
+    fontFamily: FONTS.regular,
   },
 });
 

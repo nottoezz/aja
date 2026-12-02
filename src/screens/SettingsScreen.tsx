@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -11,35 +11,16 @@ import {
 } from 'react-native';
 import { APP_CONFIG } from '../config/appConfig';
 import ParentalGateModal from '../components/ParentalGateModal';
+import { useEntranceAnimation } from '../hooks/useEntranceAnimation';
+import { FONTS } from '../theme';
 
 const ANNA_BOSCH_YOUTUBE_URL = 'https://www.youtube.com/@annabosch3695';
 const EDU_FONT_URL = 'https://edu-font.co.za';
 
-interface SettingsScreenProps {
-  navigation: any;
-}
-
-const SettingsScreen: React.FC<SettingsScreenProps> = () => {
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-  const slideAnim = useRef(new Animated.Value(20)).current;
+const SettingsScreen: React.FC = () => {
+  const entrance = useEntranceAnimation({ offset: 20, friction: 8 });
   const [gateVisible, setGateVisible] = useState(false);
   const pendingUrl = useRef<{ url: string; label: string } | null>(null);
-
-  useEffect(() => {
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 600,
-        useNativeDriver: true,
-      }),
-      Animated.spring(slideAnim, {
-        toValue: 0,
-        tension: 50,
-        friction: 8,
-        useNativeDriver: true,
-      }),
-    ]).start();
-  }, []);
 
   const openUrl = async (url: string, label: string) => {
     try {
@@ -76,14 +57,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = () => {
   return (
     <>
       <ScrollView contentContainerStyle={styles.container}>
-        <Animated.View
-          style={[
-            {
-              opacity: fadeAnim,
-              transform: [{ translateY: slideAnim }],
-            },
-          ]}
-        >
+        <Animated.View style={entrance}>
           <View style={styles.section}>
             <View style={styles.noticeBanner}>
               <Text style={styles.noticeTitle}>About this release</Text>
@@ -195,20 +169,20 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#2C3E50',
     marginBottom: 8,
-    fontFamily: 'EduAidBold',
+    fontFamily: FONTS.bold,
   },
   noticeText: {
     fontSize: 16,
     color: '#34495E',
     lineHeight: 22,
-    fontFamily: 'EduAidSolid',
+    fontFamily: FONTS.regular,
   },
   sectionTitle: {
     fontSize: 24,
     fontWeight: 'bold',
     color: '#2C3E50',
     marginBottom: 16,
-    fontFamily: 'EduAidBold',
+    fontFamily: FONTS.bold,
   },
   linkContainer: {
     backgroundColor: '#FFFFFF',
@@ -237,18 +211,18 @@ const styles = StyleSheet.create({
   linkText: {
     fontSize: 18,
     color: '#4A90E2',
-    fontFamily: 'EduAidSolid',
+    fontFamily: FONTS.regular,
   },
   linkArrow: {
     fontSize: 24,
     color: '#4A90E2',
-    fontFamily: 'EduAidBold',
+    fontFamily: FONTS.bold,
   },
   legalHint: {
     marginTop: 10,
     fontSize: 14,
     color: '#7F8C8D',
-    fontFamily: 'EduAidSolid',
+    fontFamily: FONTS.regular,
   },
   infoContainer: {
     flexDirection: 'row',
@@ -270,13 +244,13 @@ const styles = StyleSheet.create({
   infoLabel: {
     fontSize: 16,
     color: '#7F8C8D',
-    fontFamily: 'EduAidSolid',
+    fontFamily: FONTS.regular,
   },
   infoValue: {
     fontSize: 16,
     fontWeight: '600',
     color: '#2C3E50',
-    fontFamily: 'EduAidBold',
+    fontFamily: FONTS.bold,
   },
   creditContainer: {
     backgroundColor: '#FFFFFF',
@@ -297,17 +271,17 @@ const styles = StyleSheet.create({
     color: '#34495E',
     lineHeight: 24,
     marginBottom: 12,
-    fontFamily: 'EduAidSolid',
+    fontFamily: FONTS.regular,
   },
   creditName: {
     fontWeight: 'bold',
     color: '#2C3E50',
-    fontFamily: 'EduAidBold',
+    fontFamily: FONTS.bold,
   },
   creditLink: {
     fontSize: 16,
     color: '#4A90E2',
-    fontFamily: 'EduAidSolid',
+    fontFamily: FONTS.regular,
   },
 });
 

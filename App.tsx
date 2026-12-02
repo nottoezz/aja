@@ -8,13 +8,14 @@ import LetterDetailScreen from './src/screens/LetterDetailScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
 import SettingsIcon from './src/components/SettingsIcon';
 import type { RootStackParamList } from './src/navigation/types';
+import { FONTS } from './src/theme';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   const [fontsLoaded] = useFonts({
-    EduAidSolid: require('./assets/fonts/EduAidSolid.ttf'),
-    EduAidBold: require('./assets/fonts/EduAidBold.ttf'),
+    [FONTS.regular]: require('./assets/fonts/EduAidSolid.ttf'),
+    [FONTS.bold]: require('./assets/fonts/EduAidBold.ttf'),
   });
 
   if (!fontsLoaded) {
@@ -31,7 +32,7 @@ export default function App() {
           headerTintColor: '#fff',
           headerTitleStyle: {
             fontWeight: 'bold',
-            fontFamily: 'EduAidBold',
+            fontFamily: FONTS.bold,
           },
           headerBackTitleVisible: false,
         }}
