@@ -16,6 +16,19 @@ npm install
 npm start
 ```
 
+## Preview
+
+`npm start` serves the app for both previews at once:
+
+- **iPhone:** install **Expo Go** from the App Store, connect the iPhone to the same
+  Wi-Fi as your computer, and scan the QR code in the terminal with the Camera app.
+  If the phone can't connect (other network, or the firewall blocks port 8081), use
+  `npx expo start --go --tunnel` instead.
+- **Web:** press `w` in the same terminal, or run `npm run web` on its own.
+  It opens at http://localhost:8081.
+
+Saving a file reloads both previews.
+
 Run on a device or simulator:
 
 ```bash
