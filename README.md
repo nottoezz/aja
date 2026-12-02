@@ -23,11 +23,31 @@ npm run ios
 npm run android
 ```
 
-Typecheck:
+Typecheck and health check:
 
 ```bash
 npm run typecheck
+npm run doctor
 ```
+
+## Native code (Continuous Native Generation)
+
+`ios/` and `android/` are **not committed**. They are generated from `app.json` by
+`npx expo prebuild` (and automatically by `npm run ios` / `npm run android` and EAS Build).
+Never edit them by hand: change `app.json` or add a config plugin instead, then run
+`npm run prebuild` to regenerate.
+
+## Upgrading Expo
+
+Do one SDK upgrade a year, soon after a new SDK is released:
+
+```bash
+npm run upgrade      # bumps expo, aligns all Expo packages, runs expo-doctor
+npm run prebuild     # regenerate native folders for the new SDK
+npm run typecheck
+```
+
+Then test on both platforms before making a store build.
 
 ## Store submission guides
 
@@ -70,13 +90,13 @@ The app store bundle IDs omit the hyphen (`za.co.klinkendeklanke.app`) because A
 │   ├── navigation/types.ts
 │   ├── screens/
 │   └── components/
-├── songs/                  # Letter audio
+├── songs/                  # Letter songs
 ├── actions/                # Action images
 └── artwork/                # Song artwork
 ```
 
 ## Technologies
 
-- React Native with Expo SDK 54
+- React Native with Expo SDK 58 (Continuous Native Generation, EAS Build)
 - React Navigation (native stack)
 - expo-audio, expo-font, expo-asset
