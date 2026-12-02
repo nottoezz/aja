@@ -33,11 +33,10 @@ export const LINES = {
 
 export const STROKES: Record<string, string[]> = {
   a: [
-    // Start below the middle line on the right, back over the top and all the
-    // way round anticlockwise, like a "c" that closes.
-    'M580 910 A310 310 0 1 0 270 1447 A310 310 0 1 0 580 910',
-    // Down the right side, from the middle line to the baseline.
-    'M737 797 L737 1551',
+    // One movement, without lifting: start below the middle line on the right,
+    // back over the top and all the way round anticlockwise like a "c" that
+    // closes, up to the middle line, then straight down to the baseline.
+    'M580 910 A310 310 0 1 0 270 1447 A310 310 0 1 0 580 910 L737 797 L737 1551',
   ],
   A: [
     // From the top, down to the left; from the top, down to the right; across.
