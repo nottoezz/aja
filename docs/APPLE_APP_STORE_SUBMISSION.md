@@ -2,6 +2,11 @@
 
 Step-by-step checklist for submitting **Klinkende Klanke** to the Apple App Store. Use this alongside [App Store Connect](https://appstoreconnect.apple.com).
 
+> **Version 1.1.0 is an update.** The app is already on the App Store, so skip Phase 1 step 1
+> and Phase 4. In App Store Connect, open the app, click **+** next to **iOS App** to add
+> version 1.1.0, fill in **What's New**, and replace the screenshots (the June 2026 ones show
+> the old pictures and the "×2"). The build number must be higher than the last one uploaded.
+
 ---
 
 ## Your app details (already in the project)
@@ -10,7 +15,7 @@ Step-by-step checklist for submitting **Klinkende Klanke** to the Apple App Stor
 |------|--------|
 | App name | Klinkende Klanke |
 | Bundle ID | `za.co.klinkendeklanke.app` |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Build number | 1 (EAS production can auto-increment) |
 | Privacy policy | https://klinkende-klanke.co.za/privacy-policy.html |
 | Terms of use | https://klinkende-klanke.co.za/terms-of-use.html |
@@ -52,7 +57,7 @@ eas login
 ### 5. Configure EAS (first time only)
 From the project folder:
 ```bash
-cd /path/to/Clean
+cd ~/Documents/Personal/Dev/aja
 eas build:configure
 ```
 Link the project to your Expo account when prompted.
@@ -83,7 +88,7 @@ Follow prompts to connect your Apple ID and app record.
 
 Alternatively upload the `.ipa` with [Transporter](https://apps.apple.com/app/transporter/id1450874784) (Mac).
 
-- [ ] Build appears in App Store Connect under your app → **TestFlight** or **iOS App** → version **1.0.0** (can take 15–60+ minutes after upload).
+- [ ] Build appears in App Store Connect under your app → **TestFlight** or **iOS App** → version **1.1.0** (can take 15–60+ minutes after upload).
 
 ---
 
@@ -140,9 +145,9 @@ Use **iPad Pro 12.9-inch** simulator.
 
 ---
 
-## Phase 5 — App Store listing (version 1.0.0)
+## Phase 5 — App Store listing (version 1.1.0)
 
-Open your app → **iOS App** → **1.0.0 Prepare for Submission**.
+Open your app → **iOS App** → **1.1.0 Prepare for Submission**.
 
 ### 15. Screenshots
 - [ ] Upload iPhone 6.7" screenshots.
@@ -208,7 +213,7 @@ When submitting, Apple will ask about encryption:
 - Typical answer for this app: **No** custom encryption beyond what iOS provides.
 
 ### 23. Select the build
-- [ ] Under **Build**, click **+** and select the uploaded **1.0.0** build from EAS.
+- [ ] Under **Build**, click **+** and select the uploaded **1.1.0** build from EAS.
 - If no build appears, wait or check email for processing errors.
 
 ---
