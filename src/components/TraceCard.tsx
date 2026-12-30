@@ -1,11 +1,13 @@
-import React, { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+import { PlayIcon } from './icons';
 import LetterCard from './LetterCard';
 import ScalePressable from './ScalePressable';
 import TraceCanvas, { COLORS } from './tracing/TraceCanvas';
 import { getTraceLetters, LINES } from '../data/tracing';
 import { FONTS } from '../theme';
+import { USE_NATIVE_DRIVER } from '../animation';
 
 const REPS = 3; // traces of a form to earn all its stars
 const MIN_VIEW_WIDTH = 1300;
@@ -13,6 +15,8 @@ const SIDE_ROOM = 360;
 
 interface TraceCardProps {
   letter: string;
+  /** True while the card is on screen. */
+  visible: boolean;
   /** True while a finger is on the canvas, so the screen can stop scrolling. */
   onTouchActive?: (active: boolean) => void;
 }
@@ -21,21 +25,38 @@ export function hasTracing(letter: string) {
   return getTraceLetters(letter).length > 0;
 }
 
-const Star: React.FC<{ filled: boolean }> = ({ filled }) => (
-  <Svg width={28} height={28} viewBox="0 0 24 24">
-    <Path
-      d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"
-      fill={filled ? '#F5B700' : '#D5DEE9'}
-    />
-  </Svg>
-);
+/** A star that pops when it's earned. */
+const Star: React.FC<{ filled: boolean }> = ({ filled }) => {
+  const scale = useRef(new Animated.Value(1)).current;
+  const was = useRef(filled);
+  useEffect(() => {
+    if (filled && !was.current) {
+      scale.setValue(0.3);
+      Animated.spring(scale, { toValue: 1, friction: 3, tension: 90, useNativeDriver: USE_NATIVE_DRIVER }).start();
+    }
+    was.current = filled;
+  }, [filled]);
+
+  return (
+    <Animated.View style={{ transform: [{ scale }] }}>
+      <Svg width={34} height={34} viewBox="0 0 24 24">
+        <Path
+          d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"
+          fill={filled ? '#F5B700' : '#D5DEE9'}
+        />
+      </Svg>
+    </Animated.View>
+  );
+};
 
 /** "Skryf": trace the letter, lowercase and capital, to earn three stars each. */
-const TraceCard: React.FC<TraceCardProps> = ({ letter, onTouchActive }) => {
+const TraceCard: React.FC<TraceCardProps> = ({ letter, visible, onTouchActive }) => {
   const forms = useMemo(() => getTraceLetters(letter), [letter]);
   const [index, setIndex] = useState(0);
   const [reps, setReps] = useState<Record<string, number>>({});
   const [demoRequest, setDemoRequest] = useState(0);
+  const [clearRequest, setClearRequest] = useState(0);
+  const [demoSeen, setDemoSeen] = useState<Record<string, boolean>>({});
 
   // One canvas size for every form, so switching between a and A doesn't jump.
   const view = useMemo(
@@ -51,7 +72,11 @@ const TraceCard: React.FC<TraceCardProps> = ({ letter, onTouchActive }) => {
   const done = earned >= REPS;
 
   const addStar = () => setReps((r) => ({ ...r, [form.char]: Math.min(REPS, (r[form.char] ?? 0) + 1) }));
-  const startOver = () => setReps((r) => ({ ...r, [form.char]: 0 }));
+  const startOver = () => {
+    // Stars already earned stay, unless the set is full and a new one begins.
+    if (done) setReps((r) => ({ ...r, [form.char]: 0 }));
+    setClearRequest((n) => n + 1);
+  };
 
   return (
     <LetterCard letter={letter} title="Skryf" backgroundColor={COLORS.card} minHeight={0} delay={400}>
@@ -82,7 +107,11 @@ const TraceCard: React.FC<TraceCardProps> = ({ letter, onTouchActive }) => {
         key={form.char}
         letter={form}
         view={view}
+        visible={visible}
+        autoDemo={!demoSeen[form.char]}
+        onAutoDemoDone={() => setDemoSeen((seen) => ({ ...seen, [form.char]: true }))}
         demoRequest={demoRequest}
+        clearRequest={clearRequest}
         locked={done}
         onTouchActive={onTouchActive}
         onLetterDone={addStar}
@@ -91,16 +120,11 @@ const TraceCard: React.FC<TraceCardProps> = ({ letter, onTouchActive }) => {
       <View style={styles.actions}>
         <ScalePressable
           style={styles.button}
-          onPress={() => {
-            if (done) startOver();
-            setDemoRequest((n) => n + 1);
-          }}
+          onPress={() => setDemoRequest((n) => n + 1)}
           accessibilityRole="button"
           accessibilityLabel="Kyk hoe"
         >
-          <Svg width={18} height={18} viewBox="0 0 24 24">
-            <Path d="M7 4.5v15l12-7.5z" fill={COLORS.ink} />
-          </Svg>
+          <PlayIcon size={18} color={COLORS.ink} />
           <Text style={styles.buttonText}>Kyk</Text>
         </ScalePressable>
         <ScalePressable

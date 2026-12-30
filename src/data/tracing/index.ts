@@ -1,6 +1,6 @@
 import { svgPathProperties } from 'svg-path-properties';
 import glyphs from './glyphs.json';
-import { inkPieces, outlineEdges } from './ink';
+import { outlineEdges, shapeInk, type StrokeInk } from './ink';
 import { LINES } from './lines';
 import { TRACING_STROKES } from '../letters';
 
@@ -31,11 +31,8 @@ export interface TraceLetter {
   brush: number;
   /** The strokes from the letter's letter.json, in writing order. */
   strokes: SampledStroke[];
-  /**
-   * The ink for each stroke, as SVG path data per point: draw pieces 0 to k
-   * when the ink has reached point k (see ink.ts).
-   */
-  ink: string[][];
+  /** The ink for each stroke: draw pieces 0 to k when it has reached point k (see ink.ts). */
+  ink: StrokeInk[];
 }
 
 const SAMPLE_STEP = 12;
@@ -76,7 +73,7 @@ function load(char: string): TraceLetter | undefined {
       descends: glyph.descends,
       brush,
       strokes,
-      ink: inkPieces(strokes, outlineEdges(glyph.d), brush),
+      ink: shapeInk(strokes, outlineEdges(glyph.d), brush),
     };
     cache.set(char, letter);
   }

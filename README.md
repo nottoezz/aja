@@ -6,7 +6,7 @@ An Expo React Native app for teaching Afrikaans phonics (letters, stories, songs
 
 - Alphabet home screen with animated letter buttons
 - Per-letter story and song screens with audio playback
-- Letter tracing ("Skryf") on school writing lines, for letters that have strokes
+- Letter tracing ("Skryf") on school writing lines, for letters that have strokes (switched off for now)
 - Settings with legal links, credits, and a parental gate for external URLs
 - Offline-first: content is bundled in the app
 
@@ -98,6 +98,9 @@ and tracing strokes), and the app picks the folders up by itself. See
 [content/README.md](content/README.md) for the steps, the file formats, and
 how to draw tracing strokes. `npm start` checks the folders and updates the
 app; `npm run content` does the same on its own.
+
+Letter tracing is held back for a later version: set `SHOW_TRACING` to `true` in
+`src/screens/LetterDetailScreen.tsx` to bring it back.
 
 The "Skryf" tracing card appears on any letter whose letter.json has tracing
 strokes. A demo shows how the letter is written, a numbered dot and arrow show

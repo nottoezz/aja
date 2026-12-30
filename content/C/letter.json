@@ -2,14 +2,20 @@
   "alsoFor": [
     "K"
   ],
-  "story": "Carla, Anna se niggie, sien die bokke en klap haar hande ‘n klomp keer. Carla bly op Calidon en het ook op die plaas kom kuier. Carla vertel vir Anna en Bertie van die kameelperd en die krokodil wat sy in die Krugerwildtuin gesien het.",
+  "story": "Carla, Anna se niggie, sien die bokke en klap haar hande ’n klomp keer. Carla bly op Calidon en het ook op die plaas kom kuier. Carla vertel vir Anna en Bertie van die kameelperd en die krokodil wat sy in die Krugerwildtuin gesien het.",
   "storyFor": {
-    "K": "Carla werk aan haar projek oor Kakemas. Die dorp Kakemas is op die walle van die Oranje rivier. Sy gaan daar vakansie hou. Sy sien dat sy met ‘n kano op die rivier kan gaan roei. Uit pure opgewondenheid klap sy haar hande."
+    "K": "Carla werk aan haar projek oor Kakemas. Die dorp Kakemas is op die walle van die Oranje rivier. Sy gaan daar vakansie hou. Sy sien dat sy met ’n kano op die rivier kan gaan roei. Uit pure opgewondenheid klap sy haar hande."
   },
   "lyrics": "C  c        K  k\nc  c  k  k\nCarla  klap  jou  hande\nKlap  klap  klap\nc  c  c\nCarla  klap  jou  hande\nk  k  k  k  k\n",
   "actionDescription": "Klap jou hande.",
   "artworkHeight": 360,
   "tracing": {
+    "c": [
+      "M688 1062 A318 318 0 1 0 688 1294"
+    ],
+    "C": [
+      "M1215 410 C1110 220 930 111 721 111 C370 111 146 420 146 785 C146 1180 400 1470 728 1470 C930 1470 1110 1380 1205 1190"
+    ],
     "k": [
       "M135 45 L135 1553",
       "M643 805 L330 1060 L676 1553"
