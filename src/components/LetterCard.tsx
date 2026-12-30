@@ -6,6 +6,8 @@ import { FONTS } from '../theme';
 interface LetterCardProps {
   letter: string;
   title: string;
+  /** Show the big upper- and lowercase letter above the title. */
+  showLetter?: boolean;
   backgroundColor: string;
   minHeight: number;
   /** Entrance animation delay in ms, to stagger cards. */
@@ -13,10 +15,11 @@ interface LetterCardProps {
   children: React.ReactNode;
 }
 
-/** A rounded card headed by the upper- and lowercase letter and a title. */
+/** A rounded card headed by a title, and on the first card the letter itself. */
 const LetterCard: React.FC<LetterCardProps> = ({
   letter,
   title,
+  showLetter = false,
   backgroundColor,
   minHeight,
   delay = 0,
@@ -27,10 +30,12 @@ const LetterCard: React.FC<LetterCardProps> = ({
   return (
     <Animated.View style={[styles.card, { backgroundColor, minHeight }, entrance]}>
       <View style={styles.header}>
-        <View style={styles.letterPair}>
-          <Text style={styles.letter}>{letter.toUpperCase()}</Text>
-          <Text style={styles.letter}>{letter.toLowerCase()}</Text>
-        </View>
+        {showLetter && (
+          <View style={styles.letterPair}>
+            <Text style={styles.letter}>{letter.toUpperCase()}</Text>
+            <Text style={styles.letter}>{letter.toLowerCase()}</Text>
+          </View>
+        )}
         <Text style={styles.title}>{title}</Text>
       </View>
       {children}

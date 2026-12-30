@@ -24,8 +24,8 @@ const LETTER_COLORS = [
   '#FF5722', // Deep Orange
   '#673AB7', // Deep Purple
   '#009688', // Teal
-  '#CDDC39', // Lime
-  '#FFC107', // Yellow
+  '#2E9E4F', // Leaf Green
+  '#3D7BF5', // Bright Blue
   '#FF4081', // Pink Accent
   '#3F51B5', // Indigo
   '#795548', // Brown
@@ -34,7 +34,7 @@ const LETTER_COLORS = [
   '#4CAF50', // Green Accent
   '#2196F3', // Blue Accent
   '#9C27B0', // Purple Accent
-  '#00E676', // Green Accent
+  '#00A36C', // Jade
 ];
 
 interface LetterButtonProps {
@@ -55,7 +55,7 @@ const LetterButton: React.FC<LetterButtonProps> = ({ letter, index, onPress }) =
         onPress={() => onPress(letter)}
         activeOpacity={0.7}
       >
-        <Text style={styles.letterText}>{letter}</Text>
+        <Text style={styles.letterText} allowFontScaling={false}>{letter}</Text>
       </ScalePressable>
     </Animated.View>
   );
@@ -70,8 +70,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Animated.View style={[styles.header, headerEntrance]}>
-        <Text style={styles.title}>Kies 'n Letter</Text>
-        <Text style={styles.subtitle}>Choose a Letter</Text>
+        <Text style={styles.title}>Kies ’n Letter</Text>
       </Animated.View>
 
       <View style={styles.grid}>
@@ -98,13 +97,7 @@ const styles = StyleSheet.create({
     fontSize: 36,
     fontWeight: 'bold',
     color: '#2C3E50',
-    marginBottom: 8,
     fontFamily: FONTS.bold,
-  },
-  subtitle: {
-    fontSize: 20,
-    color: '#7F8C8D',
-    fontFamily: FONTS.regular,
   },
   grid: {
     flexDirection: 'row',

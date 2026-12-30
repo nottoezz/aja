@@ -54,6 +54,8 @@ export default function App() {
             headerRight: () => (
               <TouchableOpacity
                 onPress={() => navigation.navigate('Settings')}
+                accessibilityRole="button"
+                accessibilityLabel="Instellings"
                 // iOS spaces header buttons itself; an extra margin puts the gear off-centre.
                 style={{ marginRight: Platform.OS === 'ios' ? 0 : 16, padding: 8 }}
               >
@@ -67,12 +69,14 @@ export default function App() {
           component={LetterDetailScreen}
           options={({ route }) => ({
             title: `Letter ${route.params.letter.toUpperCase()}`,
+            // A child tracing or scrolling can swipe back by accident; the back button still works.
+            gestureEnabled: false,
           })}
         />
         <Stack.Screen
           name="Settings"
           component={SettingsScreen}
-          options={{ title: 'Settings' }}
+          options={{ title: 'Instellings' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

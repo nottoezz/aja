@@ -26,7 +26,7 @@ Then commit the folder together with `src/data/content.generated.ts`.
 ```json
 {
   "story": "Anna stap verby die akkerboom ...",
-  "lyrics": "A  a\na  a  a  a\nAnna  eet  ‘n  appel\n",
+  "lyrics": "A  a\na  a  a  a\nAnna  eet  ’n  appel\n",
   "actionDescription": "Maak soos Anna wat 'n appel eet ...",
   "tracing": {
     "a": ["M582 910 A310 310 0 1 0 737 1178 L737 847 L737 1551"],
@@ -36,6 +36,8 @@ Then commit the folder together with `src/data/content.generated.ts`.
 ```
 
 - `\n` starts a new line in the lyrics.
+- Write the story as normal text. The app itself widens the word spacing, puts
+  each sentence on its own line and colours the letter where it starts a word.
 - `tracing` is optional; leave it out until the strokes are drawn (see below).
   Without it, the letter screen simply has no "Skryf" card.
 - Letters that share a song, like C and K, live in one folder with

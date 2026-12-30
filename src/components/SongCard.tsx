@@ -9,9 +9,11 @@ import {
   ScrollView,
 } from "react-native";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
+import { ActionIcon, PlayIcon, StopIcon } from "./icons";
 import LetterCard from "./LetterCard";
 import ScalePressable from "./ScalePressable";
 import { getLetter } from "../data/letters";
+import { spaceWords } from "../data/readable";
 import { FONTS } from "../theme";
 
 interface SongCardProps {
@@ -52,7 +54,7 @@ const SongCard: React.FC<SongCardProps> = ({ letter }) => {
       delay={200}
     >
       <View style={styles.lyricsContainer}>
-        <Text style={styles.lyricsText}>{content.lyrics}</Text>
+        <Text style={styles.lyricsText}>{spaceWords(content.lyrics)}</Text>
         {content.songArtwork && (
           <Image
             source={content.songArtwork}
@@ -72,7 +74,9 @@ const SongCard: React.FC<SongCardProps> = ({ letter }) => {
         <ScalePressable
           style={[styles.button, styles.playButton]}
           onPress={togglePlayback}
+          accessibilityRole="button"
         >
+          {status.playing ? <StopIcon /> : <PlayIcon />}
           <Text style={styles.buttonText}>
             {status.playing ? "Stop" : "Speel"}
           </Text>
@@ -81,7 +85,9 @@ const SongCard: React.FC<SongCardProps> = ({ letter }) => {
         <ScalePressable
           style={[styles.button, styles.actionButton]}
           onPress={() => setIsActionModalVisible(true)}
+          accessibilityRole="button"
         >
+          <ActionIcon />
           <Text style={styles.buttonText}>Aksie</Text>
         </ScalePressable>
       </View>
@@ -104,7 +110,7 @@ const SongCard: React.FC<SongCardProps> = ({ letter }) => {
             />
             <ScrollView style={styles.modalDescriptionContainer}>
               <Text style={styles.modalDescription}>
-                {content.actionDescription}
+                {spaceWords(content.actionDescription)}
               </Text>
             </ScrollView>
             <TouchableOpacity
@@ -149,17 +155,19 @@ const styles = StyleSheet.create({
   },
   button: {
     paddingVertical: 14,
-    paddingHorizontal: 32,
+    paddingHorizontal: 20,
+    flexDirection: "row",
+    gap: 8,
     borderRadius: 12,
     minWidth: 120,
     alignItems: "center",
     justifyContent: "center",
   },
   playButton: {
-    backgroundColor: "#27AE60",
+    backgroundColor: "#1E8449",
   },
   actionButton: {
-    backgroundColor: "#F39C12", // orange action button
+    backgroundColor: "#B9560B", // orange, dark enough for white words
   },
   buttonText: {
     color: "#FFFFFF",
@@ -204,7 +212,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.regular,
   },
   modalCloseButton: {
-    backgroundColor: "#4A90E2",
+    backgroundColor: "#2F6FBF",
   },
 });
 
