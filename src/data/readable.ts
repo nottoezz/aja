@@ -19,7 +19,7 @@ export function splitSentences(text: string): string[] {
   return sentences.map((s) => s.trim()).filter(Boolean);
 }
 
-export interface TextPart {
+interface TextPart {
   text: string;
   highlight: boolean;
 }

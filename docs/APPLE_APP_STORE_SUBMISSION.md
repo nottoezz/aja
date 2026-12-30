@@ -272,9 +272,7 @@ npx expo-doctor
 ### EAS build notes
 
 - **Build numbers** (`ios.buildNumber`, `android.versionCode`) are managed on EAS when `appVersionSource` is `remote` in `eas.json` — do not set them in `app.json`.
-- **Expo Go warning:** Install `expo-dev-client` (included in this project). Production store builds are still standalone apps.
 - **npm deprecation warnings** when running `npm install -g eas-cli` come from EAS CLI’s own dependencies, not your app code. They are safe to ignore, or use `npx eas-cli@latest` instead of a global install.
-- **Large uploads (~280 MB)** are mostly song audio in `content/*/song.m4a`; that is expected for this app.
 
 ---
 

@@ -75,7 +75,7 @@ Before submitting to the App Store or Google Play:
 1. **Host legal pages** — Upload the files in `legal/` to **https://klinkende-klanke.co.za** so these URLs work:
    - https://klinkende-klanke.co.za/privacy-policy.html
    - https://klinkende-klanke.co.za/terms-of-use.html
-   (Already configured in `app.json` under `expo.extra`.)
+   (Already configured in `src/config/appConfig.ts`.)
 2. **Add support contact** — Replace the contact placeholders in the legal HTML files.
 3. **EAS Build** — Install the CLI (`npm i -g eas-cli`), log in (`eas login`), configure the project (`eas build:configure`), then run `npm run build:production`.
 4. **Developer accounts** — Apple Developer Program and Google Play Console.

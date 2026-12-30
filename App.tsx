@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Platform, TouchableOpacity } from 'react-native';
@@ -56,8 +56,15 @@ export default function App() {
                 onPress={() => navigation.navigate('Settings')}
                 accessibilityRole="button"
                 accessibilityLabel="Instellings"
-                // iOS spaces header buttons itself; an extra margin puts the gear off-centre.
-                style={{ marginRight: Platform.OS === 'ios' ? 0 : 16, padding: 8 }}
+                // iOS puts a glass bubble around this: a square with no margin keeps it a circle.
+                style={{
+                  width: 36,
+                  height: 36,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: Platform.OS === 'ios' ? 0 : 16,
+                }}
+                hitSlop={8}
               >
                 <SettingsIcon size={24} color="#FFFFFF" />
               </TouchableOpacity>

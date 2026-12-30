@@ -20,7 +20,7 @@ interface LetterJson {
   tracing?: Record<string, string[]>;
 }
 
-export interface LetterContent {
+interface LetterContent {
   story: string;
   lyrics: string;
   actionDescription: string;

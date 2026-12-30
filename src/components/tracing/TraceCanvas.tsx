@@ -53,7 +53,7 @@ export const COLORS = {
   text: '#2C3E50',
 };
 
-export type Mode = 'demo' | 'trace' | 'celebrate';
+type Mode = 'demo' | 'trace' | 'celebrate';
 
 interface TraceCanvasProps {
   letter: TraceLetter;
