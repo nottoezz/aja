@@ -21,12 +21,6 @@ const START_TOL = 230; // how close a touch must land to the dot to begin
 const TRACE_TOL = 190; // how far the finger may wander from the line
 const LOOK_AHEAD = 260; // how far along the line one move may jump
 const END_SLACK = 50; // this close to the end counts as finished
-// Ink is clipped to the letter. It's wider than the letter's line (measured
-// per letter), so curves that aren't perfectly even are covered right to
-// their edges as they're written, rather than left with pale slivers until
-// the letter is finished. Its tip is flat, so it stops at the finger instead
-// of bulging ahead into the next part of the letter.
-const INK_SCALE = 1.6;
 // Guide dots closer than this to one already shown are left out, so a line
 // that's gone over twice (up and back down a stem) shows one row of dots.
 const DOT_SPACING = 30;
@@ -63,11 +57,6 @@ interface TraceCanvasProps {
 }
 
 const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
-const polyline = (pts: Point[], upto: number) =>
-  pts
-    .slice(0, upto + 1)
-    .map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-    .join('');
 
 /**
  * Guide dots for the part of a stroke still to write, skipping any that would
@@ -349,7 +338,6 @@ const TraceCanvas: React.FC<TraceCanvasProps> = ({
   const current = strokes[s];
   const head = current.points[progress.current[s]];
   const showGuides = mode === 'trace' && !locked;
-  const inkWidth = letter.brush * INK_SCALE;
   const complete = locked || strokes.every((st, i) => progress.current[i] === st.points.length - 1);
   const clipId = `trace-clip-${letter.char}`;
   const px = canvasWidth / view.width;
@@ -381,34 +369,19 @@ const TraceCanvas: React.FC<TraceCanvasProps> = ({
         {/* The letter as a soft road to write along */}
         <Path d={letter.outline} fill={COLORS.road} />
 
-        {/* Ink written so far, clipped to the exact letter. A finished letter is
-            filled whole, so no corner the strokes don't reach stays pale. */}
+        {/* Ink written so far, shaped to the letter (see data/tracing/ink.ts).
+            A finished letter is filled whole, so no corner stays pale. */}
         {complete ? (
           <Path d={letter.outline} fill={COLORS.ink} />
         ) : (
           <G clipPath={`url(#${clipId})`}>
-            {strokes.map((stroke, i) => {
-              // Ink the start as soon as the finger (or demo pen) goes down on it:
-              // a dot the size of the line, so it doesn't reach the next part.
+            {strokes.map((_, i) => {
+              // The start fills as soon as the finger (or demo pen) goes down on it.
               const started =
                 progress.current[i] > 0 || (i === s && (tracing.current || demoPen.current !== null));
               if (!started) return null;
-              const start = stroke.points[0];
-              return (
-                <G key={i}>
-                  <Circle cx={start.x} cy={start.y} r={letter.brush / 2 + 6} fill={COLORS.ink} />
-                  {progress.current[i] > 0 && (
-                    <Path
-                      d={polyline(stroke.points, progress.current[i])}
-                      stroke={COLORS.ink}
-                      strokeWidth={inkWidth}
-                      strokeLinecap="butt"
-                      strokeLinejoin="round"
-                      fill="none"
-                    />
-                  )}
-                </G>
-              );
+              const d = letter.ink[i].slice(0, progress.current[i] + 1).join('');
+              return <Path key={i} d={d} fill={COLORS.ink} />;
             })}
           </G>
         )}

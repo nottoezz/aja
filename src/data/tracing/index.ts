@@ -1,5 +1,6 @@
 import { svgPathProperties } from 'svg-path-properties';
 import glyphs from './glyphs.json';
+import { inkPieces, outlineEdges } from './ink';
 import { LINES } from './lines';
 import { TRACING_STROKES } from '../letters';
 
@@ -26,10 +27,15 @@ export interface TraceLetter {
   right: number;
   /** True when it has a tail below the baseline (g, j, p, q, y). */
   descends: boolean;
-  /** Thickness of the letter's line, measured by `npm run content`: the ink brush width. */
+  /** Thickness of the letter's line, measured by `npm run content`; limits how far the ink reaches. */
   brush: number;
   /** The strokes from the letter's letter.json, in writing order. */
   strokes: SampledStroke[];
+  /**
+   * The ink for each stroke, as SVG path data per point: draw pieces 0 to k
+   * when the ink has reached point k (see ink.ts).
+   */
+  ink: string[][];
 }
 
 const SAMPLE_STEP = 12;
@@ -60,14 +66,17 @@ function load(char: string): TraceLetter | undefined {
   if (!strokePaths || !glyph) return undefined;
   let letter = cache.get(char);
   if (!letter) {
+    const strokes = strokePaths.map(sample);
+    const brush = glyph.brush ?? FALLBACK_BRUSH;
     letter = {
       char,
       outline: glyph.d,
       left: glyph.left,
       right: glyph.right,
       descends: glyph.descends,
-      brush: glyph.brush ?? FALLBACK_BRUSH,
-      strokes: strokePaths.map(sample),
+      brush,
+      strokes,
+      ink: inkPieces(strokes, outlineEdges(glyph.d), brush),
     };
     cache.set(char, letter);
   }

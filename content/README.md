@@ -68,7 +68,8 @@ direction the pen moves, along the middle of the letter's line.
 3. Run `npm run content` again and reload the preview to check the numbered
    start dots and arrows. It also measures the strokes against the letter
    and warns if one goes outside it, runs close to its edge, or if the
-   strokes miss part of the letter. It sizes the ink to the letter's line too.
+   strokes miss part of the letter. The app shapes the ink to the letter from
+   the strokes, so strokes that run down the middle of the line fill it best.
 
 Tips:
 

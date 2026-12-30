@@ -2,7 +2,7 @@
 //
 // Answers, for one letter form: does every stroke stay inside the letter and
 // away from its edges, do the strokes together reach all of it, and how thick
-// is the letter's line (which sets the width of the ink brush in the app)?
+// is the letter's line (which limits how far the ink reaches in the app)?
 
 import { svgPathProperties } from 'svg-path-properties';
 

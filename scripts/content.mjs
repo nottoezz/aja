@@ -133,7 +133,7 @@ for (const letter of folders) {
       }
     });
     if (!usable) continue;
-    // Check the strokes against the letter's shape, and size the ink brush to its line.
+    // Check the strokes against the letter's shape, and measure its line (the ink's reach).
     const { brush, problems } = measureStrokes(glyphPath(char).commands, strokes);
     brushes[char] = brush;
     for (const problem of problems) warnings.push(`${at}: ${problem}`);
@@ -181,7 +181,7 @@ for (const char of CHARS) {
     left: Math.round(box.x1),
     right: Math.round(box.x2),
     descends: box.y2 > LINES.base + 60,
-    // Thickness of the letter's line, for letters with strokes: the ink brush width.
+    // Thickness of the letter's line, for letters with strokes: how far the ink reaches.
     ...(brushes[char] && { brush: brushes[char] }),
   };
 }
