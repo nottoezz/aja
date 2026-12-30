@@ -1,7 +1,8 @@
 {
   "story": "Anna se maat, Jan Jacobs, kla by hulle juffrou oor sy jas. Jan kry homself jammer want sy nuwe jas laat hom jeuk. Juffrou help Jan om sy jas uit te trek en hy juig van vreugde en huppel jubelend rond.",
-  "lyrics": "J  j\nj  j  j  j\nJuffrou,  o,  juffrou,  die  jas  laat  my  juk\nJuffrou,  o,  juffrou,  die  jas  laat  my  juk\nJammer  Jan,  jammer  Jan,  trek  dit gou  uit\nJa  jong  trek  dit  uit\n",
-  "actionDescription": "Trek aan jou jas se kraag en wys hoe dit jou laat juk, en dan trek jy dit vinnig uit.",
+  "lyrics": "J  j\nj  j  j  j\nJuffrou,  o,  juffrou,  die  jas  laat  my  jeuk\nJuffrou,  o,  juffrou,  die  jas  laat  my  jeuk\nJammer  Jan,  jammer  Jan,  trek  dit gou  uit\nJa  jong  trek  dit  uit\n",
+  "actionDescription": "Krap jouself want jy jeuk.",
+  "artworkHeight": 360,
   "tracing": {
     "j": [
       "M215 797 L215 1951 C215 2130 80 2225 -103 2225 C-250 2225 -350 2140 -381 1990",

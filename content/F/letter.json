@@ -2,9 +2,13 @@
   "alsoFor": [
     "V"
   ],
-  "story": "Frits se eend, Frans, loop by Anna-hulle verby oppad na die dam. Frans loop deur die gras waar vuurvliegies wegkruip. Flaminke vlap hulle vlerke en vlieg oor die dam. Frits ry vinnig op sy fiets al om die dam. Frits ry versigtig anders gaan hy van die fiets afval.",
+  "story": "Frits se eend, Frans, loop by Anna-hulle verby op pad na die dam. Frans loop deur die gras waar vuurvliegies wegkruip. Flaminke vlap hulle vlerke en vlieg oor die dam. Frits ry vinnig op sy fiets al om die dam. Frits ry versigtig anders gaan hy van die fiets afval.",
+  "storyFor": {
+    "V": "Die kinders vertel vir oupa Uppie van die flaminke wat hulle vlerke geflap het en oor die dam gevlieg het. Hulle vertel ook dat Frits amper in die dam geval het."
+  },
   "lyrics": "F  f         V  v\nf  f  v  v\nFlap jul vlerke vlieg flaminke\nFlap jul vlerke vlieg \nf\nFlap jul vlerke vlieg flaminke\nFlap jul vlerke vlieg \nv\n",
-  "actionDescription": "Flap jou arms soos flaminke se vlerke en vlieg liggies op en af.",
+  "actionDescription": "Flap jou vlerke.",
+  "artworkHeight": 360,
   "tracing": {
     "f": [
       "M841 340 C815 170 700 107 557 107 C380 107 256 220 256 446 L256 1549",

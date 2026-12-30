@@ -1,7 +1,8 @@
 {
   "story": "Anna kry warm en stap na die yskas toe om ys te kry. Terwyl sy loop en ys suig sien sy ‘n ystervarkpen op die grond. Sy dink daaraan dat so‘n pen baie seer kan maak. Toe raak sy benoud dat die ystervark die yslike groot blommeveld sal verniel wat die bye benut om heuning te maak.",
   "lyrics": "Y  y     ei\ny  ei \nYstervark  se  penne  maak  seer\nEina,  eina\nYstervark  se  penne  maak  seer\nSit  ‘n  bietjie  ys  op\n",
-  "actionDescription": "Wys waar die ystervark se penne steek en druk dan liggies 'ys' op die seer plek.",
+  "actionDescription": "Prik jou voorarm met jou wys vinger.",
+  "artworkHeight": 360,
   "tracing": {
     "y": [
       "M117 799 L117 1175 C117 1340 240 1481 434 1481 C600 1481 732 1360 732 1180 L732 847 L732 1928 C730 2110 600 2222 411 2222 C250 2222 150 2120 137 1990"

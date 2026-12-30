@@ -56,12 +56,16 @@ const SongCard: React.FC<SongCardProps> = ({ letter }) => {
         {content.songArtwork && (
           <Image
             source={content.songArtwork}
-            style={styles.songArtwork}
+            style={[
+              styles.songArtwork,
+              {
+                aspectRatio: content.songArtworkAspect,
+                maxHeight: content.songArtworkHeight,
+              },
+            ]}
             resizeMode="contain"
           />
         )}
-        {/* Every song is sung twice */}
-        <Text style={styles.repeatText}>×2</Text>
       </View>
 
       <View style={styles.controls}>
@@ -133,17 +137,9 @@ const styles = StyleSheet.create({
   },
   songArtwork: {
     width: "100%",
-    height: 260, // larger artwork since lyrics are shorter (*2 notation)
+    height: "auto", // from the picture's shape, not its size in pixels
     marginTop: 16,
     borderRadius: 12,
-  },
-  repeatText: {
-    position: "absolute",
-    top: 16,
-    right: 16,
-    fontSize: 34,
-    fontWeight: "700",
-    color: "#E74C3C",
   },
   controls: {
     flexDirection: "row",

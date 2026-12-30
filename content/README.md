@@ -39,7 +39,11 @@ Then commit the folder together with `src/data/content.generated.ts`.
 - `tracing` is optional; leave it out until the strokes are drawn (see below).
   Without it, the letter screen simply has no "Skryf" card.
 - Letters that share a song, like C and K, live in one folder with
-  `"alsoFor": ["K"]` in its letter.json.
+  `"alsoFor": ["K"]` in its letter.json. To give the other letter its own
+  story, add `"storyFor": { "K": "Carla werk ..." }`.
+- `artworkHeight` is optional: the tallest artwork.png may be drawn (260 if
+  left out). Pictures fill the card's width up to that height, so trim blank
+  edges off a picture to make it show bigger.
 
 ### Media
 

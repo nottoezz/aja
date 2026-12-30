@@ -3,8 +3,12 @@
     "K"
   ],
   "story": "Carla, Anna se niggie, sien die bokke en klap haar hande ‘n klomp keer. Carla bly op Calidon en het ook op die plaas kom kuier. Carla vertel vir Anna en Bertie van die kameelperd en die krokodil wat sy in die Krugerwildtuin gesien het.",
+  "storyFor": {
+    "K": "Carla werk aan haar projek oor Kakemas. Die dorp Kakemas is op die walle van die Oranje rivier. Sy gaan daar vakansie hou. Sy sien dat sy met ‘n kano op die rivier kan gaan roei. Uit pure opgewondenheid klap sy haar hande."
+  },
   "lyrics": "C  c        K  k\nc  c  k  k\nCarla  klap  jou  hande\nKlap  klap  klap\nc  c  c\nCarla  klap  jou  hande\nk  k  k  k  k\n",
-  "actionDescription": "Klap jou hande saam met Carla: hou jou hande oop en klap ritmies soos in die liedjie.",
+  "actionDescription": "Klap jou hande.",
+  "artworkHeight": 360,
   "tracing": {
     "k": [
       "M135 45 L135 1553",

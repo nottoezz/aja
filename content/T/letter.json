@@ -1,7 +1,8 @@
 {
-  "story": "Anna, Rassie en Susan sien ‘n toktokkie wat „tik tik tik“. Die toktokkie sit op die teerpad. Oupa Gawie is oppad met sy trekker. Oupa Gawie moes Tannie Tienie se tien ton trok wat in die modder vas geval het gaan uitsleep.",
-  "lyrics": "T  t\nt  t  t  t\nTik,  tik,  tik,  kom  in  toktokkie\nTik,  tik,  tik,  kom  in  toktokkie\nTik,  tik,  tik,  kom  in  toktokkie\nTik,  tik,  tik\nTik,  tik,  tik,  kom  in  toktokkie\nTik,  tik,  tik,  kom  in  toktokkie\nTik,  tik,  tik,  kom  in  toktokkie\nTik,  tik,  tik\n",
-  "actionDescription": "Tik met jou vingers op 'n denkbeeldige deur soos 'n toktokkie wat kom kuier.",
+  "story": "Anna, Rassie en Susan sien ‘n toktokkie wat „Tik-tik-tik“. Die toktokkie sit op die teerpad. Oupa Gawie is op pad met sy trekker. Oupa Gawie moes Tannie Tienie se tien ton trok wat in die modder vas geval het gaan uitsleep.",
+  "lyrics": "T  t\nt  t  t  t\nTik,  tik,  tik,  kom  in  toktokkie\nTik,  tik,  tik,  kom  in  toktokkie\nTik,  tik,  tik,  kom  in  toktokkie\nTik,  tik,  tik\n",
+  "actionDescription": "Tik die palm van jou hand.",
+  "artworkHeight": 360,
   "tracing": {
     "t": [
       "M254 380 L254 1153 C260 1380 420 1480 574 1480 C720 1480 850 1380 883 1220",

@@ -1,7 +1,8 @@
 {
-  "story": "Anna en Linda is oppad na die mark toe. By die mark is daar ‘n magdom lekkernye om van te kies. Frits smul aan ‘n gebraaide mielie. Libi koop vir haar ma fyn gemaalde meel en melktert. Daar is ook marmotte wat mal rondharloop in ‘n hok by die mark.",
+  "story": "Anna en Linda is op pad na die mark toe. By die mark is daar ‘n magdom lekkernye om van te kies. Frits smul aan ‘n gebraaide mielie. Libi koop vir haar ma fyn gemaalde meel en melktert. Daar is ook marmotte wat mal rondharloop in ‘n hok by die mark.",
   "lyrics": "M  m\nm  m\nMielies,  mielies,  spring mielies\nMielies,  mielies,  spring mielies\nMielies,  mielies,  spring mielies\nSpring  mielies  is  lekker\nmmm\n",
-  "actionDescription": "Spring soos springmielies wat pop-pop in die pot skiet.",
+  "actionDescription": "Spring op en af.",
+  "artworkHeight": 360,
   "tracing": {
     "m": [
       "M133 799 L133 1502 L133 1100 C140 920 260 857 380 857 C520 857 591 950 591 1100 L591 1502 L591 1100 C591 950 700 857 835 857 C980 857 1050 950 1050 1100 L1050 1552"

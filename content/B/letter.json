@@ -1,7 +1,8 @@
 {
   "story": "Anna se boetie, Bertie, staan naby aan Bennie die bontebok. Bessie die blesbok staan by die bloubessie bos. Bertie lees uit ‘n blou boek wat die storie vertel van bokkies wat in die berge se bosse woon.",
   "lyrics": "B  b\nb  b  b  b\nBontebok  waar  is  jou  boek\nb  b  b\nBontebok  waar  is  jou  boek\nb  b  b\nBontebok  waar  is  jou  boek\nb  b  b\nDie  boek  oor  die  bokkies  in  die  bos\nb\n",
-  "actionDescription": "Maak soos Bertie wat uit sy blou boek lees: sit jou hande langs mekaar en maak hulle oop soos 'n boek, en lees saam: b, b, b.",
+  "actionDescription": "Lees ‘n boek.",
+  "artworkHeight": 360,
   "tracing": {
     "b": [
       "M135 45 L135 1501 L135 1178 A311 311 0 1 1 757 1178 A311 311 0 1 1 135 1178"
