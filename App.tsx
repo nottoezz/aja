@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { TouchableOpacity } from 'react-native';
+import { Platform, TouchableOpacity } from 'react-native';
 import { useFonts } from 'expo-font';
 import { setAudioModeAsync } from 'expo-audio';
 import HomeScreen from './src/screens/HomeScreen';
@@ -43,7 +43,7 @@ export default function App() {
             fontWeight: 'bold',
             fontFamily: FONTS.bold,
           },
-          headerBackTitleVisible: false,
+          headerBackButtonDisplayMode: 'minimal',
         }}
       >
         <Stack.Screen
@@ -54,7 +54,8 @@ export default function App() {
             headerRight: () => (
               <TouchableOpacity
                 onPress={() => navigation.navigate('Settings')}
-                style={{ marginRight: 16, padding: 8 }}
+                // iOS spaces header buttons itself; an extra margin puts the gear off-centre.
+                style={{ marginRight: Platform.OS === 'ios' ? 0 : 16, padding: 8 }}
               >
                 <SettingsIcon size={24} color="#FFFFFF" />
               </TouchableOpacity>

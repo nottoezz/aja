@@ -45,7 +45,7 @@ interface LetterButtonProps {
 
 const LetterButton: React.FC<LetterButtonProps> = ({ letter, index, onPress }) => {
   // Buttons appear one after another.
-  const entrance = useEntranceAnimation({ duration: 500, delay: 300 + index * 100 });
+  const entrance = useEntranceAnimation({ duration: 500, delay: 100 + index * 30 });
 
   return (
     <Animated.View style={entrance}>
